@@ -96,6 +96,27 @@ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradien
 .search{width:100%;max-width:420px;min-height:46px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .def{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}
 .def b{color:var(--pink)}
+.simple .img{font:700 20px/1.25 Kalam,cursive;color:var(--pink);margin:4px 0 8px}
+.simple h4,.plan h4{margin:12px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.copie{border-left:4px solid var(--blue);padding:6px 10px;background:var(--grid);border-radius:0 8px 8px 0;font-size:15px}
+.method{background:var(--card);border:2px dashed var(--blue);border-radius:14px;padding:16px 20px;margin:16px 0}
+.method ol{margin:8px 0;padding-left:20px}
+.plans{display:grid;gap:14px;margin-top:16px}
+details.plan{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 18px}
+details.plan summary{cursor:pointer;list-style:none;padding:16px 0;display:flex;gap:10px;align-items:flex-start}
+details.plan summary::-webkit-details-marker{display:none}
+details.plan summary::before{content:"+";flex:0 0 26px;height:26px;border-radius:50%;background:var(--blue);color:var(--bg);font-weight:800;text-align:center;line-height:26px}
+details.plan[open] summary::before{content:"–"}
+details.plan summary b{font:700 21px/1.2 Kalam,cursive;color:var(--blue)}
+details.plan .tag{display:block;font-size:13px;font-weight:800;color:var(--pink)}
+details.plan .pb{background:var(--hl);padding:8px 12px;border-radius:8px;font-weight:700}
+details.plan .part{border-left:3px solid var(--line);padding-left:12px;margin:12px 0}
+details.plan .part>b{display:block;color:var(--ink)}
+details.plan ul{margin:6px 0;padding-left:18px}
+details.plan li{margin:6px 0}
+.au{display:inline-block;font-size:13px;font-weight:800;color:var(--bg);background:var(--pink);border-radius:6px;padding:0 6px;margin-right:4px}
+.ex{color:var(--soft);font-size:15px}
+details.plan>div{padding-bottom:16px}
 .fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
 .fiche{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px 20px}
 .fiche h3{font:700 22px/1.15 Kalam,cursive;color:var(--blue);margin:0}
@@ -115,8 +136,8 @@ button,.flip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
  .chip{flex:1 0 auto;min-height:40px;padding:6px 12px;font-size:15px}
  .prog{justify-content:space-between}.track{flex:1}
- .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:2px solid var(--line);border-bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;z-index:20;box-shadow:0 -6px 18px -12px rgba(20,30,70,.4)}
- .tab{min-height:58px;padding:6px 2px;font-size:15px;border-bottom:0;border-top:4px solid transparent;margin:0}
+ .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:2px solid var(--line);border-bottom:0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;z-index:20;box-shadow:0 -6px 18px -12px rgba(20,30,70,.4)}
+ .tab{min-height:58px;padding:6px 1px;font-size:12.5px;line-height:1.15;border-bottom:0;border-top:4px solid transparent;margin:0}
  .tab[aria-selected=true]{border-top-color:var(--pink);border-bottom:0}
  main{padding:14px 0 calc(96px + env(safe-area-inset-bottom))}
  footer{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
@@ -145,7 +166,7 @@ button,.flip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 <div class="wrap">
 <header>
   <h1>Philo : religion, bonheur, justice</h1>
-  <p class="sub">Tes fiches transformées en <span class="mark">cartes mémoire</span>, en <span class="mark">quiz</span> et en jeu d'association. Ta progression reste enregistrée dans ce navigateur.</p>
+  <p class="sub">Tes fiches transformées en <span class="mark">cartes mémoire</span>, en <span class="mark">quiz</span> en jeu d'association, en explications simples et en plans de dissertation. Ta progression reste enregistrée dans ce navigateur.</p>
   <div class="bar">
     <div class="chips" role="group" aria-label="Thème">
       <button class="chip" data-th="all" aria-pressed="true">Tout</button>
@@ -160,6 +181,8 @@ button,.flip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <button class="tab" role="tab" data-v="quiz" aria-selected="false">Quiz</button>
     <button class="tab" role="tab" data-v="associer" aria-selected="false">Associer</button>
     <button class="tab" role="tab" data-v="fiches" aria-selected="false">Fiches</button>
+    <button class="tab" role="tab" data-v="simple" aria-selected="false">En clair</button>
+    <button class="tab" role="tab" data-v="sujets" aria-selected="false">Sujets</button>
   </nav>
 </header>
 
@@ -206,6 +229,24 @@ button,.flip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
     <input class="search" id="fsearch" type="search" placeholder="Chercher un auteur, une notion…" aria-label="Chercher dans les fiches">
     <div id="defs"></div>
     <div class="fiches" id="fiches"></div>
+  </section>
+
+  <section id="v-simple" hidden>
+    <p class="hint">Chaque auteur expliqué simplement, avec une image pour s'en souvenir, des exemples de la vie courante, et comment s'en servir dans une copie.</p>
+    <div class="fiches" id="simple"></div>
+  </section>
+
+  <section id="v-sujets" hidden>
+    <div class="method">
+      <b>Méthode de la dissertation</b>
+      <ol>
+        <li><b>Introduction</b> : une accroche (exemple concret), la définition des mots du sujet, le problème (pourquoi la réponse n'est pas évidente), puis l'annonce du plan.</li>
+        <li><b>Plan en trois parties</b> : I. une première réponse (thèse) ; II. ses limites (antithèse) ; III. une réponse plus fine qui dépasse l'opposition.</li>
+        <li><b>Chaque argument</b> : une idée, puis l'auteur qui la soutient, puis un exemple concret.</li>
+        <li><b>Conclusion</b> : répondre clairement à la question posée.</li>
+      </ol>
+    </div>
+    <div class="plans" id="plans"></div>
   </section>
 </main>
 <footer>Contenu tiré de tes fiches de cours manuscrites (religion p. 1 à 4, bonheur, justice).</footer>
@@ -512,10 +553,218 @@ function renderFiches(){
 }
 $('#fsearch').oninput=renderFiches;
 
+// ---- en clair (vulgarisation)
+const SIMPLE={
+durk:{img:"La religion, c'est comme une équipe : ce qui compte, c'est ce qui soude le groupe.",
+ txt:"Pour Durkheim, croire n'est pas d'abord une affaire personnelle. Une religion, ce sont des croyances et des rites que tout un groupe partage, et c'est justement ce partage qui crée le « nous ».",
+ ex:["Les supporters d'un club qui chantent les mêmes chants et portent les mêmes couleurs : le rituel commun crée un sentiment d'appartenance.","Les grandes fêtes (Noël, l'Aïd, Pessah) se vivent en famille, en communauté, à date fixe, pas chacun dans son coin.","Même quand on prie seul dans sa chambre, on récite une prière apprise du groupe."],
+ copie:"Pour montrer que la religion n'est pas seulement intime : elle est collective par nature."},
+marxR:{img:"La religion est un antidouleur : elle calme la douleur sans soigner la maladie.",
+ txt:"Pour Marx, ce n'est pas Dieu qui crée l'homme, c'est l'homme qui invente la religion, parce qu'il vit dans un monde injuste. La religion console les malheureux, mais du coup elle les aide à supporter l'injustice au lieu de la combattre. En même temps, elle est un cri de protestation contre ce malheur.",
+ ex:["Un ouvrier exploité se dit : « Je souffre ici, mais je serai récompensé au paradis. » Il souffre moins… et il ne se révolte pas.","L'opium, au XIXe siècle, était un médicament contre la douleur : il soulage, mais il endort.","Les chants religieux des esclaves afro-américains (gospels) étaient à la fois une consolation et une protestation."],
+ copie:"Pour expliquer d'où vient la religion (de la société) et pour la présenter comme une consolation illusoire."},
+aug1:{img:"Voler pour le frisson de l'interdit, pas pour ce qu'on vole.",
+ txt:"Adolescent, Augustin vole des poires avec ses amis. Il n'avait pas faim et il avait de meilleures poires chez lui : il les jette aux cochons. Ce qui lui plaisait, c'était de faire le mal. Des années après, il se le reproche, parce que sa conscience lui dit que c'était mal : pour lui, la loi de Dieu est inscrite dans le cœur de chacun.",
+ ex:["Un ado qui vole un bonbon dans un magasin alors qu'il a de l'argent dans la poche, juste pour le frisson.","Taguer un mur ou faire une bêtise pour impressionner sa bande : Augustin dit qu'il ne l'aurait pas fait seul.","Le malaise qu'on ressent après avoir mal agi, même si personne ne nous a vus : c'est la « loi gravée dans le cœur »."],
+ copie:"Pour montrer que la religion peut être une affaire de conscience intérieure, et pour parler du mal et de la culpabilité."},
+aug2:{img:"Le déclic qui change une vie.",
+ txt:"Augustin hésite depuis longtemps entre sa vie de plaisirs et la foi chrétienne. Un jour, dans un jardin, en larmes, il entend un enfant chanter « Prends et lis ». Il ouvre la Bible, lit un passage, et d'un coup toute son angoisse disparaît. Pour lui, c'est Dieu (la grâce) qui l'a sauvé.",
+ ex:["Quelqu'un qui hésite depuis des mois à changer de vie et qu'une phrase entendue par hasard décide d'un coup.","Le témoignage d'un converti qui parle d'une « rencontre » personnelle avec Dieu."],
+ copie:"Pour montrer que la foi peut être une expérience intime et personnelle, que personne ne peut vivre à ta place."},
+spin:{img:"Toutes les religions, au fond, disent : sois juste et bon avec les autres.",
+ txt:"Spinoza veut éviter les guerres de religion. Il cherche donc ce que toutes les croyances ont en commun et le réduit à quelques idées simples : il y a un Dieu unique, et lui obéir, c'est pratiquer la justice et la charité envers son prochain. Le reste (rites, détails des dogmes) relève de la liberté de chacun.",
+ ex:["La « règle d'or » (ne fais pas à autrui ce que tu ne voudrais pas qu'on te fasse) se retrouve sous une forme ou une autre dans beaucoup de religions.","Deux voisins de religions différentes qui s'entraident : pour Spinoza, ils obéissent tous les deux à Dieu."],
+ copie:"Pour montrer que la religion peut se réduire à une morale qui s'exerce envers les autres, et qu'elle est compatible avec la tolérance."},
+rawls:{img:"Fixer les règles avant de savoir quelle religion on aura.",
+ txt:"Imagine qu'on doive écrire les règles d'un pays sans savoir si l'on sera croyant ou athée, d'une religion majoritaire ou minoritaire. Par prudence, on choisira que chacun soit libre de croire ce qu'il veut, puisqu'on pourrait faire partie de la minorité.",
+ ex:["Si tu ne sais pas si tu seras catholique, musulman, juif ou athée, tu ne vas pas voter une loi qui interdit une religion : ce pourrait être la tienne.","La laïcité en France (loi de 1905) garantit à tous la liberté de croire ou de ne pas croire."],
+ copie:"Pour montrer que la religion est une affaire privée (la conscience) que l'État doit protéger publiquement."},
+marxB:{img:"Le bonheur promis au ciel empêche de chercher le bonheur sur terre.",
+ txt:"Marx dit que la religion offre un bonheur imaginaire : « tu seras heureux plus tard, au paradis ». Ce faux bonheur fait accepter le malheur réel. Pour être vraiment heureux, il ne faut pas se consoler, il faut changer la société qui rend malheureux.",
+ ex:["Dire à quelqu'un de pauvre « les derniers seront les premiers » peut l'aider à supporter sa pauvreté plutôt qu'à la combattre.","Comme un jeu vidéo pour oublier une journée horrible : ça fait du bien, mais demain la journée sera la même."],
+ copie:"Pour distinguer le bonheur illusoire du bonheur réel, et pour montrer que le bonheur dépend des conditions sociales."},
+mill:{img:"Un mensonge, même petit, fissure la confiance de tout le monde.",
+ txt:"Pour Mill, une action est bonne si elle produit du bonheur. Or le bonheur de tous repose sur la confiance : pouvoir croire ce que disent les autres. Chaque mensonge affaiblit cette confiance. Même un mensonge qui arrange sur le moment fait donc du tort à tout le monde.",
+ ex:["Si ton ami découvre que tu lui as menti une fois, il doutera ensuite de tout ce que tu lui dis.","Si tout le monde mentait, on ne pourrait plus croire un médecin, un prof ou un journal : la vie commune deviendrait impossible.","Les fausses informations (fake news) qui circulent font que plus personne ne sait qui croire."],
+ copie:"Pour montrer que le bonheur n'est pas seulement individuel : il dépend de la confiance entre les hommes."},
+marxT:{img:"Travailler pour quelqu'un d'autre, sur une tâche qui n'a aucun sens pour soi.",
+ txt:"Pour Marx, le travail devrait permettre à l'homme de s'exprimer et de se réaliser. Mais l'ouvrier de l'usine travaille parce qu'il y est obligé, pour gagner de quoi vivre, et ce qu'il fabrique ne lui appartient pas. Il ne se sent lui-même qu'en dehors du travail, quand il mange ou dort : c'est l'aliénation.",
+ ex:["L'ouvrier à la chaîne qui visse la même pièce huit heures par jour sans jamais voir le produit fini (le film Les Temps modernes de Chaplin).","Quelqu'un qui « vit pour le week-end » et compte les heures au travail.","Un livreur payé à la course, qui n'a aucune prise sur son rythme."],
+ copie:"Pour montrer que le travail peut rendre malheureux quand il est subi et exploité."},
+zhuang:{img:"Être « dans la zone » : le geste devient facile, fluide, presque une danse.",
+ txt:"Le boucher du prince découpe un bœuf avec tant d'aisance que ses gestes semblent suivre une musique. Il ne force jamais : il fait passer sa lame dans les jointures, là où il y a du vide. Résultat : son couteau est comme neuf après 19 ans. Il ne s'use pas, et lui non plus. Le travail bien maîtrisé, fait en accord avec la nature des choses, rend serein.",
+ ex:["Un musicien ou un joueur de foot qui ne réfléchit plus à ses gestes : tout coule tout seul.","Un artisan passionné (ébéniste, cuisinier) pour qui son métier est un plaisir.","Le contraire : forcer, se crisper, s'épuiser, comme le boucher ordinaire qui casse son couteau sur les os."],
+ copie:"Pour montrer que le travail peut rendre heureux, en contrepoint de Marx, et pour définir le bonheur comme sérénité et conservation de soi."},
+rouss:{img:"Plus on progresse, plus on se compare, moins on est heureux.",
+ txt:"Pour Rousseau, l'homme était naturellement bon et heureux. Avec l'agriculture et le fer, on cultive des terres, on les partage, et la propriété apparaît. Ceux qui sont plus forts ou plus habiles s'enrichissent, les autres dépendent d'eux. Le progrès crée des riches et des pauvres, de la jalousie et du malheur.",
+ ex:["« Le premier qui, ayant enclos un terrain, s'avisa de dire : Ceci est à moi, et trouva des gens assez simples pour le croire, fut le vrai fondateur de la société civile » (Rousseau).","Les réseaux sociaux : on se compare sans cesse aux autres, et on se sent moins bien qu'avant.","Avoir plus de confort qu'au Moyen Âge ne garantit pas d'être plus heureux."],
+ copie:"Pour montrer que le progrès ne rend pas forcément plus heureux, et que la société peut pervertir l'homme."},
+rousJ:{img:"Les inégalités ne tombent pas du ciel : c'est la société qui les fabrique.",
+ txt:"Dans la nature, il y a de petites différences entre les hommes (force, adresse). Mais c'est la société, avec la propriété et la division du travail, qui transforme ces petites différences en grandes inégalités. Et les premières lois servent à protéger ceux qui possèdent déjà.",
+ ex:["Deux enfants aussi doués : l'un hérite d'une maison et d'un réseau, l'autre de rien. L'écart vient de la société, pas de la nature.","Un petit avantage au départ (être plus fort) devient, avec l'héritage, un énorme écart après plusieurs générations."],
+ copie:"Pour montrer que les inégalités sociales sont construites par les hommes, donc qu'on peut les corriger."},
+marxJ:{img:"Le patron s'enrichit grâce au travail des ouvriers.",
+ txt:"L'ouvrier fabrique des objets qui ne lui appartiennent pas : ils appartiennent au propriétaire de l'usine. Il travaille parce qu'il en a besoin pour vivre. Pour Marx, une société où certains vivent du travail des autres ne peut pas être juste, même si tout y est légal.",
+ ex:["Un ouvrier produit en une journée des objets qui valent bien plus que son salaire : la différence va au propriétaire (Marx l'appellera plus tard la plus-value).","Les travailleurs d'un atelier textile mal payés qui fabriquent des vêtements vendus très cher."],
+ copie:"Pour montrer qu'une injustice peut venir de l'organisation économique elle-même, et que légal ne veut pas dire juste."},
+rawlsJ:{img:"Celui qui coupe le gâteau se sert en dernier.",
+ txt:"Rawls imagine qu'on choisit les règles de la société derrière un « voile d'ignorance » : on ne sait pas si on sera riche ou pauvre, malade ou en bonne santé. Du coup, on choisit des règles justes pour tous. Résultat : les mêmes libertés pour tout le monde, et des inégalités acceptées seulement si tout le monde a sa chance et si elles améliorent le sort des plus défavorisés.",
+ ex:["Si celui qui coupe le gâteau se sert en dernier, il fera des parts justes.","Un médecin gagne plus qu'un caissier : c'est acceptable si les études sont ouvertes à tous (bourses) et si cela profite aussi aux plus pauvres (des médecins qui soignent tout le monde).","Les impôts qui financent l'école gratuite ou les aides aux plus modestes vont dans ce sens."],
+ copie:"Pour montrer qu'une société juste n'est pas forcément une société parfaitement égale. Attention : « au profit des plus défavorisés », pas « du plus grand nombre »."},
+jonas:{img:"On n'hérite pas la Terre de nos parents, on l'emprunte à nos enfants.",
+ txt:"Avec la technique moderne, l'homme peut détruire la planète. Jonas dit donc que nous avons des devoirs envers la nature, qui a une valeur en elle-même, et envers les générations futures, qui ne sont pas encore nées pour défendre leurs intérêts.",
+ ex:["Le réchauffement climatique : ce que nous faisons aujourd'hui touchera des gens qui ne sont pas encore nés.","Protéger une espèce animale même si elle ne nous sert à rien.","Le principe de précaution : ne pas lancer une technique dont on ne connaît pas les dangers."],
+ copie:"Pour élargir la justice au-delà des hommes vivants : à la nature et aux générations futures."},
+platon:{img:"Une équipe où chacun joue à son poste.",
+ txt:"Pour Platon, une cité est juste quand chacun fait ce pour quoi il est doué, sans se mêler du travail des autres : les producteurs produisent, les gardiens défendent, les philosophes gouvernent. C'est pareil dans une personne : elle est juste quand la raison commande aux désirs.",
+ ex:["Une équipe de foot où tout le monde veut être attaquant perd le match.","Dans un hôpital, le chirurgien opère, l'infirmier soigne, le gestionnaire gère : si chacun faisait le travail de l'autre, ce serait le chaos.","Limite : cette idée peut servir à justifier que chacun reste enfermé à sa place sociale."],
+ copie:"Pour définir la justice comme une harmonie, et pour montrer qu'égalité ne veut pas dire faire tous la même chose."}
+};
+function renderSimple(){
+  $('#simple').innerHTML=REFS.filter(inTh).filter(r=>SIMPLE[r.id]).map(r=>{const x=SIMPLE[r.id];
+   return '<article class="fiche simple"><span class="tag">'+({religion:'Religion',bonheur:'Bonheur',justice:'Justice'}[r.th])+'</span><h3>'+esc(r.a)+'</h3><p class="ow"><i>'+esc(r.o)+'</i> · '+esc(r.d)+'</p><p class="img">'+esc(x.img)+'</p><p>'+esc(x.txt)+'</p><h4>Exemples</h4><ul>'+x.ex.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul><p class="copie"><b>Dans une copie :</b> '+esc(x.copie)+'</p></article>'}).join('');
+}
+
+// ---- sujets et plans
+const PLANS=[
+{th:['religion'],s:"La religion est-elle une affaire privée ?",
+ acc:"En France, la laïcité garantit à chacun la liberté de croire, mais on voit aussi des processions, des fêtes religieuses publiques et des débats sur les signes religieux à l'école.",
+ def:"Religion : ensemble de croyances et de pratiques qui relient les hommes au divin et entre eux. Privé : ce qui relève de l'individu, de sa conscience, par opposition au public (la société, l'État).",
+ pb:"La foi semble être une expérience intime, mais les religions sont aussi des institutions collectives qui organisent la vie sociale : peut-on vraiment la réduire à la sphère privée ?",
+ parts:[
+  {t:"I. La foi est d'abord une expérience intérieure",a:[
+   ["Augustin","La conversion est vécue seul, dans l'intimité : un déclic personnel que personne ne peut vivre à sa place.","Le jardin de Milan, « Prends et lis »."],
+   ["Augustin","La loi de Dieu est « gravée dans le cœur » : la conscience morale est intérieure.","Le remords après le vol des poires."]]},
+  {t:"II. Mais la religion est par nature collective et sociale",a:[
+   ["Durkheim","Pas de religion sans Église, c'est-à-dire sans communauté de fidèles : les croyances font l'unité du groupe.","Les fêtes religieuses vécues en famille, les rites communs."],
+   ["Marx","La religion est produite par la société et l'État : elle exprime la détresse d'un monde injuste.","« L'opium du peuple »."]]},
+  {t:"III. La liberté de croire est privée, mais doit être garantie publiquement",a:[
+   ["Rawls","Derrière le voile d'ignorance, on choisit une liberté de conscience égale pour tous, protégée par les institutions.","La laïcité (loi de 1905)."],
+   ["Spinoza","La foi se réduit à quelques dogmes qui se vivent envers autrui (justice et charité) : elle a une dimension sociale mais reste libre.","La règle d'or."]]}],
+ cc:"La religion n'est pas seulement privée : elle est collective par nature. Mais la conscience de chacun doit rester libre, et c'est à l'État de garantir cette liberté."},
+{th:['religion','bonheur'],s:"La religion n'est-elle qu'une illusion consolatrice ?",
+ acc:"Face à un deuil, beaucoup trouvent du réconfort dans la foi. Est-ce seulement une manière de se rassurer ?",
+ def:"Illusion : croyance qu'on adopte parce qu'on désire qu'elle soit vraie. Consoler : apaiser une souffrance.",
+ pb:"Si la religion aide à supporter le malheur, n'est-elle qu'un refuge illusoire, ou remplit-elle d'autres fonctions, sociales, morales, existentielles ?",
+ parts:[
+  {t:"I. Oui, la religion console d'un monde injuste",a:[
+   ["Marx","La religion est le bonheur illusoire du peuple, l'« opium » qui endort la douleur sans en supprimer la cause.","L'ouvrier qui espère le paradis au lieu de se révolter."]]},
+  {t:"II. Mais elle a aussi des fonctions réelles",a:[
+   ["Durkheim","Elle crée du lien social et fait l'unité du groupe.","Les rites collectifs."],
+   ["Spinoza","Elle enseigne une morale de la justice et de la charité envers autrui.","L'entraide entre voisins."]]},
+  {t:"III. Elle relève du croire, qu'on ne peut ni prouver ni réfuter",a:[
+   ["Augustin","La foi est une expérience vécue qui transforme une vie, et pas seulement une consolation.","La conversion."],
+   ["Définition","Religion et science : la religion relève du croire (infalsifiable). On ne peut pas démontrer qu'elle est une illusion, ni qu'elle est vraie.","Différence entre croire et savoir."]]}],
+ cc:"La religion peut fonctionner comme une consolation, mais on ne peut pas la réduire à cela : elle est aussi lien social, morale et expérience personnelle."},
+{th:['religion','justice'],s:"Peut-on vivre ensemble avec des croyances différentes ?",
+ acc:"Les guerres de religion ont ensanglanté l'Europe au XVIe siècle ; aujourd'hui, des croyants de toutes confessions et des athées vivent dans les mêmes villes.",
+ def:"Vivre ensemble : partager une même société, avec des règles communes. Croyances : convictions religieuses ou non, qu'on ne peut pas prouver.",
+ pb:"Si la religion soude un groupe, ne divise-t-elle pas les groupes entre eux ? Comment organiser une société commune ?",
+ parts:[
+  {t:"I. La religion unit… mais seulement un groupe",a:[
+   ["Durkheim","Les croyances partagées font l'unité d'une communauté : elles séparent donc aussi « nous » et « eux ».","Les guerres de religion."]]},
+  {t:"II. Chercher ce que les religions ont en commun",a:[
+   ["Spinoza","La foi universelle se résume à la justice et à la charité : ce qui compte, c'est comment on traite son prochain.","La règle d'or présente dans de nombreuses traditions."]]},
+  {t:"III. Des institutions justes qui protègent chacun",a:[
+   ["Rawls","Personne ne peut imposer ses croyances aux autres : on garantit une liberté de conscience égale pour tous.","La laïcité, la liberté de culte."]]}],
+ cc:"Oui, à condition que la société ne repose pas sur une croyance particulière mais sur des règles qui protègent la liberté de conscience de chacun."},
+{th:['bonheur'],s:"Le travail rend-il heureux ?",
+ acc:"Beaucoup de gens disent « vivre pour le week-end », alors que d'autres disent qu'ils ne pourraient pas vivre sans leur métier.",
+ def:"Travail : activité par laquelle l'homme transforme la nature pour satisfaire ses besoins. Bonheur : état durable de satisfaction et de sérénité.",
+ pb:"Le travail est-il une contrainte qui nous empêche d'être heureux, ou peut-il être une source d'épanouissement ?",
+ parts:[
+  {t:"I. Le travail peut rendre malheureux",a:[
+   ["Marx","Le travail aliéné est subi, extérieur à l'ouvrier ; ce qu'il produit appartient à un autre. Il ne se sent libre qu'en dehors du travail.","Le travail à la chaîne (Les Temps modernes)."]]},
+  {t:"II. Mais un travail maîtrisé peut épanouir",a:[
+   ["Zhuangzi","Le boucher qui travaille avec art, sans forcer, en accord avec la nature, trouve la sérénité et se conserve.","L'artisan passionné, le musicien « dans la zone »."]]},
+  {t:"III. Tout dépend des conditions sociales du travail",a:[
+   ["Rousseau","Le travail fonde la propriété, puis les inégalités et la dépendance, qui rendent malheureux.","Le partage des terres."],
+   ["Marx","Pour que le travail rende heureux, il faut changer les rapports d'exploitation.","Un travail dont on maîtrise le sens et le produit."]]}],
+ cc:"Le travail ne rend pas heureux en lui-même : il le peut quand il est maîtrisé, qu'il a un sens et qu'il n'est pas exploité."},
+{th:['bonheur'],s:"Le progrès rend-il l'homme plus heureux ?",
+ acc:"Nous avons plus de confort que nos ancêtres, et pourtant on parle beaucoup de stress, d'anxiété et d'épuisement.",
+ def:"Progrès : amélioration (technique, économique, sociale) au cours de l'histoire. Bonheur : état durable de satisfaction et d'harmonie.",
+ pb:"Le progrès améliore nos conditions de vie, mais améliore-t-il notre bonheur ?",
+ parts:[
+  {t:"I. Le progrès semble apporter le bien-être",a:[
+   ["Exemple","Le progrès technique et médical réduit la souffrance, la faim, la maladie.","La médecine, le confort moderne."],
+   ["Mill","Le progrès moral (la confiance, la vertu) rend possible le bonheur collectif.","Une société où l'on peut se fier les uns aux autres."]]},
+  {t:"II. Mais le progrès crée de nouveaux malheurs",a:[
+   ["Rousseau","Agriculture, métallurgie et propriété engendrent inégalités, dépendance et malheur : la société pervertit l'homme.","« Ceci est à moi »."],
+   ["Marx","Le progrès industriel produit le travail aliéné.","L'usine du XIXe siècle."]]},
+  {t:"III. Le bonheur dépend d'un rapport juste à soi et au monde",a:[
+   ["Zhuangzi","Le bonheur vient de la maîtrise et de l'accord avec la nature, pas de l'accumulation.","Le couteau qui ne s'use pas."]]}],
+ cc:"Le progrès matériel ne suffit pas à rendre heureux : il peut même créer de nouveaux malheurs s'il s'accompagne d'inégalités."},
+{th:['bonheur','justice'],s:"Peut-on être heureux dans une société injuste ?",
+ acc:"Certains disent qu'on peut être heureux avec peu, quel que soit le monde autour de soi. D'autres pensent qu'on ne peut pas l'être quand on est exploité.",
+ def:"Société injuste : société où chacun n'obtient pas ce qui lui est dû (inégalités, exploitation).",
+ pb:"Le bonheur est-il une affaire personnelle, ou dépend-il de la justice de la société dans laquelle on vit ?",
+ parts:[
+  {t:"I. Le bonheur semble être un état intérieur",a:[
+   ["Zhuangzi","Le sage trouve la sérénité dans la maîtrise de soi et l'accord avec la nature.","Le boucher serein."]]},
+  {t:"II. Mais l'injustice produit le malheur",a:[
+   ["Rousseau","Les inégalités créent dépendance et malheur.","Riches et pauvres après la propriété."],
+   ["Marx","L'ouvrier exploité est aliéné ; la religion n'offre qu'un bonheur illusoire.","L'opium du peuple."]]},
+  {t:"III. Une société juste est une condition du bonheur",a:[
+   ["Rawls","Des libertés égales et des inégalités au profit des plus défavorisés donnent à chacun les moyens de mener sa vie.","Les bourses, l'école gratuite."],
+   ["Mill","Le bonheur collectif repose sur la confiance, qu'une société injuste détruit.","Le mensonge qui ruine la confiance."]]}],
+ cc:"On peut trouver des moments de sérénité dans une société injuste, mais un bonheur réel et durable pour tous suppose une société juste."},
+{th:['justice'],s:"Une société juste doit-elle supprimer toutes les inégalités ?",
+ acc:"Un footballeur gagne en un mois ce qu'une infirmière gagne en une vie. Est-ce injuste ?",
+ def:"Justice : donner à chacun ce qui lui est dû, selon une égalité arithmétique ou proportionnelle. Inégalité : différence de richesse, de pouvoir ou de chances.",
+ pb:"Si la justice demande l'égalité, faut-il une égalité totale, ou certaines inégalités peuvent-elles être justes ?",
+ parts:[
+  {t:"I. Les inégalités sociales sont construites, donc souvent injustes",a:[
+   ["Rousseau","Les inégalités naissent de la propriété et la justice positive protège les propriétaires.","L'héritage."],
+   ["Marx","Une société où certains profitent du travail des autres ne peut pas être juste.","Le patron et l'ouvrier."]]},
+  {t:"II. Mais l'égalité stricte n'est pas toujours juste",a:[
+   ["Aristote (définition)","L'égalité proportionnelle donne à chacun selon son mérite : traiter tout le monde pareil peut être injuste.","Payer pareil celui qui travaille et celui qui ne fait rien."],
+   ["Platon","La justice, c'est que chacun remplisse la fonction qui correspond à ses aptitudes.","L'équipe où chacun joue à son poste."]]},
+  {t:"III. Certaines inégalités sont justes, à des conditions précises",a:[
+   ["Rawls","Une inégalité est juste si les positions sont ouvertes à tous et si elle profite aux plus défavorisés.","Le médecin mieux payé, avec des études accessibles à tous."]]}],
+ cc:"Une société juste ne supprime pas toutes les inégalités, mais seulement celles qui ne profitent pas à tous et qui ferment les chances."},
+{th:['justice'],s:"Est-il toujours juste d'obéir aux lois ?",
+ acc:"Rosa Parks a refusé en 1955 de céder sa place à un Blanc dans un bus : elle désobéissait à la loi. Avait-elle tort ?",
+ def:"Loi : règle écrite du droit positif. Juste : conforme à la justice, légitime. Légal ne veut pas dire légitime.",
+ pb:"Les lois sont faites pour rendre la justice, mais une loi peut-elle être injuste ? Doit-on alors encore lui obéir ?",
+ parts:[
+  {t:"I. Obéir aux lois, c'est en général respecter la justice",a:[
+   ["Platon","La cité est juste quand chacun reste à sa place et respecte l'ordre commun.","Le respect des règles de vie commune."],
+   ["Définition","La loi (droit positif) protège contre la loi du plus fort.","Le code de la route."]]},
+  {t:"II. Mais une loi peut être légale sans être juste",a:[
+   ["Rousseau","La justice positive est née pour protéger les propriétaires.","Les premières lois après la propriété."],
+   ["Marx","Le droit peut servir les intérêts de ceux qui possèdent.","Des rapports économiques légaux mais injustes."]]},
+  {t:"III. Juger les lois au nom d'un critère plus haut",a:[
+   ["Rawls","Des principes choisis de manière impartiale (voile d'ignorance) permettent de juger si une loi est juste.","Les lois de ségrégation, injustes."],
+   ["Définition","L'équité corrige la loi quand elle est trop générale ; le droit naturel sert de référence.","Les droits de l'homme."]]}],
+ cc:"Il est en général juste d'obéir aux lois, mais pas toujours : une loi légale peut être illégitime, et la justice sert alors à la juger."},
+{th:['justice'],s:"La justice ne concerne-t-elle que les hommes ?",
+ acc:"Des procès ont été intentés au nom de fleuves ou de forêts, et des jeunes attaquent des États en justice pour leur inaction climatique.",
+ def:"Justice : donner à chacun ce qui lui est dû. Anthropocentrisme : conception qui place l'homme au centre.",
+ pb:"La justice règle les rapports entre les hommes ; peut-on avoir aussi des devoirs de justice envers la nature et envers ceux qui ne sont pas encore nés ?",
+ parts:[
+  {t:"I. Traditionnellement, la justice règle les rapports entre les hommes",a:[
+   ["Platon","La justice est l'harmonie de la cité, où chacun a sa fonction.","Producteurs, gardiens, gouvernants."],
+   ["Rawls","La justice porte sur les institutions d'une société d'hommes.","Les libertés égales pour tous."]]},
+  {t:"II. Mais la nature a une valeur propre",a:[
+   ["Jonas","La nature mérite une considération morale indépendamment de son utilité : il critique l'anthropocentrisme.","Protéger une espèce qui ne nous sert à rien."]]},
+  {t:"III. La justice s'étend aux générations futures",a:[
+   ["Jonas","Avec la puissance de la technique, l'homme est responsable de la vie future sur terre.","Le réchauffement climatique."]]}],
+ cc:"La justice ne concerne plus seulement les hommes vivants : la puissance de la technique nous rend responsables de la nature et de l'avenir."}
+];
+function renderPlans(){
+  const L={religion:'Religion',bonheur:'Bonheur',justice:'Justice'};
+  $('#plans').innerHTML=PLANS.filter(p=>theme==='all'||p.th.includes(theme)).map(p=>
+   '<details class="plan"><summary><span><span class="tag">'+p.th.map(t=>L[t]).join(' · ')+'</span><b>'+esc(p.s)+'</b></span></summary><div>'
+   +'<h4>Introduction</h4><p><b>Accroche :</b> '+esc(p.acc)+'</p><p><b>Définitions :</b> '+esc(p.def)+'</p><p class="pb">Problématique : '+esc(p.pb)+'</p>'
+   +'<h4>Plan</h4>'+p.parts.map(x=>'<div class="part"><b>'+esc(x.t)+'</b><ul>'+x.a.map(a=>'<li><span class="au">'+esc(a[0])+'</span>'+esc(a[1])+' <span class="ex">Ex. : '+esc(a[2])+'</span></li>').join('')+'</ul></div>').join('')
+   +'<h4>Conclusion</h4><p>'+esc(p.cc)+'</p></div></details>').join('');
+}
+
 // ---- navigation
-function setTheme(t){theme=t;store.set('philo-th',t);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.th===t));progress();buildDeck();newQuiz();newMatch();renderFiches()}
+function setTheme(t){theme=t;store.set('philo-th',t);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.th===t));progress();buildDeck();newQuiz();newMatch();renderFiches();renderSimple();renderPlans()}
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>setTheme(c.dataset.th));
-const VIEWS=['cartes','quiz','associer','fiches'];
+const VIEWS=['cartes','quiz','associer','fiches','simple','sujets'];
 function show(v){if(!VIEWS.includes(v))v='cartes';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v))}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{location.hash=t.dataset.v;show(t.dataset.v)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
