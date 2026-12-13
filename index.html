@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révisions philo : religion et bonheur</title>
+<meta name="claude:search" content="Outil de révision de philosophie sur la religion et le bonheur : cartes mémoire à retourner, quiz à choix multiples corrigés par catégorie (idées, auteurs, dates), jeu d'association auteur-idée et fiches de cours. Style cahier à petits carreaux avec surligneurs. Flashcards, QCM, révision du bac de philo (Durkheim, Marx, Augustin, Spinoza, Rawls, Mill, Zhuangzi, Rousseau).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#11162a);--grid:light-dark(#dfe6f3,#1d2543);--card:light-dark(#ffffff,#18203a);
+--ink:light-dark(#1b2240,#e9ecf7);--soft:light-dark(#56607e,#a9b1cc);--blue:light-dark(#2340a8,#8fa8ff);
+--hl:light-dark(#ffe45c,#8a7412);--hl2:light-dark(#ffb35c,#8a4f14);--pink:light-dark(#ff6fa8,#ff7fb3);--pinkbg:light-dark(#ffe0ec,#4a1f35);
+--ok:light-dark(#1f8a4c,#5fd58f);--okbg:light-dark(#e2f6ea,#163828);--ko:light-dark(#c62f3b,#ff7a84);--kobg:light-dark(#fde4e6,#3d1a20);
+--line:light-dark(#cdd5e6,#2b3456)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:16.5px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+header{padding:28px 0 8px}
+h1{font:700 clamp(32px,5vw,50px)/1.05 Kalam,cursive;margin:0 0 6px;color:var(--blue)}
+.sub{margin:0 0 18px;color:var(--soft);max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chips,.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.chip[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:var(--bg)}
+.tabs{border-bottom:2px solid var(--line);margin-top:18px;position:sticky;top:0;background:var(--bg);z-index:5;padding-top:6px}
+.tab{min-height:48px;padding:8px 16px;font-weight:800;color:var(--soft);border-bottom:4px solid transparent;margin-bottom:-2px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);font-weight:700}
+.track{width:160px;height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+main{padding:26px 0 60px}
+section[hidden]{display:none}
+.mark{background:linear-gradient(transparent 45%,var(--hl) 45%);padding:0 2px}
+.pk{background:linear-gradient(transparent 45%,var(--pinkbg) 45%);padding:0 2px}
+.btn{min-height:46px;padding:10px 18px;border-radius:12px;font-weight:800;background:var(--card);border:2px solid var(--line)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.btn.ko{border-color:var(--ko);color:var(--ko)}.btn.ok{border-color:var(--ok);color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* cartes */
+.deck{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
+.meta{display:flex;justify-content:space-between;width:min(680px,100%);color:var(--soft);font-size:14px;font-weight:700}
+.flip{width:min(680px,100%);aspect-ratio:3/2;min-height:300px;perspective:1400px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:28px 30px;display:flex;flex-direction:column;justify-content:center;gap:12px;
+background:var(--card);border:2px solid var(--line);box-shadow:0 14px 0 -6px var(--line),0 18px 30px -18px rgba(20,30,70,.35);overflow:auto;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+.face.back{transform:rotateY(180deg)}
+.face .k{font:700 14px "Nunito Sans";color:var(--pink)}
+.face .q{font:700 clamp(22px,3.4vw,32px)/1.2 Kalam,cursive;color:var(--blue)}
+.face .a{font-size:clamp(16px,2.2vw,19px)}
+.face ul{margin:4px 0 0;padding-left:20px;font-size:15.5px;color:var(--soft)}
+.hint{font-size:14px;color:var(--soft)}
+.boxes{display:flex;gap:6px}.boxes span{padding:2px 9px;border-radius:9px;background:var(--line);font-size:13px}
+
+/* quiz */
+.qcard{max-width:760px;margin:0 auto;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,32px)}
+.qtop{display:flex;justify-content:space-between;color:var(--soft);font-weight:700;font-size:14px;margin-bottom:10px}
+.qq{font:700 clamp(21px,3vw,28px)/1.25 Kalam,cursive;color:var(--blue);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--ko);background:var(--kobg)}
+.expl{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--pinkbg)}
+.score{font:700 clamp(40px,8vw,64px)/1 Kalam,cursive;color:var(--blue)}
+.miss{margin:14px 0 0;padding-left:20px}.miss li{margin-bottom:8px}
+
+.qcats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:760px;margin:0 auto 18px}
+.qcat{text-align:left;min-height:64px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+.qcat b{display:block;font:700 20px/1.1 Kalam,cursive;color:var(--blue)}.qcat small{color:var(--soft);font-size:13px}
+.qcat[aria-pressed=true]{border-color:var(--pink);background:var(--pinkbg)}
+.cat{color:var(--pink)}
+/* associer */
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;max-width:960px;margin:0 auto}
+.col{display:grid;gap:10px;align-content:start}
+.it{text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.it small{display:block;font-weight:400;color:var(--soft)}
+.it.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset}
+.it.done{border-color:var(--ok);background:var(--okbg);cursor:default}
+.it.shake{border-color:var(--ko);background:var(--kobg)}
+@media(max-width:620px){.match{grid-template-columns:minmax(0,1fr)}}
+
+/* fiches */
+.search{width:100%;max-width:420px;min-height:46px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.def{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}
+.def b{color:var(--pink)}
+.fiches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+.fiche{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:18px 20px}
+.fiche h3{font:700 22px/1.15 Kalam,cursive;color:var(--blue);margin:0}
+.fiche .ow{color:var(--soft);font-size:14.5px;margin:2px 0 10px}
+.fiche .tag{font-size:13px;font-weight:800;color:var(--pink)}
+.fiche ul{padding-left:18px;margin:10px 0}
+.warn{border-left:4px solid var(--ko);padding:6px 10px;background:var(--kobg);border-radius:0 8px 8px 0;font-size:15px}
+footer{color:var(--soft);font-size:14px;padding-bottom:30px}
+@media (prefers-reduced-motion:reduce){.inner,.track i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Philo : religion et bonheur</h1>
+  <p class="sub">Tes fiches transformées en <span class="mark">cartes mémoire</span>, en <span class="mark">quiz</span> et en jeu d'association. Ta progression reste enregistrée dans ce navigateur.</p>
+  <div class="bar">
+    <div class="chips" role="group" aria-label="Thème">
+      <button class="chip" data-th="all" aria-pressed="true">Tout</button>
+      <button class="chip" data-th="religion" aria-pressed="false">Religion</button>
+      <button class="chip" data-th="bonheur" aria-pressed="false">Bonheur</button>
+    </div>
+    <div class="prog"><span id="progtxt">0 carte maîtrisée</span><span class="track"><i id="progbar"></i></span></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-v="cartes" aria-selected="true">Cartes</button>
+    <button class="tab" role="tab" data-v="quiz" aria-selected="false">Quiz</button>
+    <button class="tab" role="tab" data-v="associer" aria-selected="false">Associer</button>
+    <button class="tab" role="tab" data-v="fiches" aria-selected="false">Fiches</button>
+  </nav>
+</header>
+
+<main>
+  <section id="v-cartes">
+    <div class="deck">
+      <div class="meta"><span id="cpos">Carte 1</span><span class="boxes" id="cbox"></span></div>
+      <div class="flip" id="flip" tabindex="0" role="button" aria-label="Retourner la carte">
+        <div class="inner"><div class="face front" id="front"></div><div class="face back" id="back"></div></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="cprev">← Précédente</button>
+        <button class="btn ko" id="cko">À revoir</button>
+        <button class="btn ok" id="cok">Je sais</button>
+        <button class="btn" id="cnext">Suivante →</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="cshuf">Mélanger</button>
+        <button class="btn" id="cweak">Seulement celles à revoir</button>
+        <button class="btn" id="creset">Remettre à zéro</button>
+      </div>
+      <p class="hint">Clique sur la carte ou appuie sur Espace pour la retourner · flèches ← → pour naviguer.</p>
+    </div>
+  </section>
+
+  <section id="v-quiz" hidden>
+    <div class="qcats" role="group" aria-label="Catégorie de QCM">
+      <button class="qcat" data-c="idees" aria-pressed="true"><b>Idées</b><small>Que pense l'auteur ?</small></button>
+      <button class="qcat" data-c="auteurs" aria-pressed="false"><b>Auteurs</b><small>Qui a écrit ou dit quoi ?</small></button>
+      <button class="qcat" data-c="dates" aria-pressed="false"><b>Dates</b><small>Quand l'œuvre a été écrite</small></button>
+      <button class="qcat" data-c="mix" aria-pressed="false"><b>Mélange</b><small>Les trois à la fois</small></button>
+    </div>
+    <div class="qcard" id="quiz"></div>
+  </section>
+
+  <section id="v-associer" hidden>
+    <p class="hint" style="text-align:center">Clique sur un auteur, puis sur l'idée qui lui correspond.</p>
+    <div class="match"><div class="col" id="mleft"></div><div class="col" id="mright"></div></div>
+    <div class="row" style="justify-content:center;margin-top:18px"><span id="mres" class="prog"></span><button class="btn main" id="mnew">Nouvelle série</button></div>
+  </section>
+
+  <section id="v-fiches" hidden>
+    <input class="search" id="fsearch" type="search" placeholder="Chercher un auteur, une notion…" aria-label="Chercher dans les fiches">
+    <div id="defs"></div>
+    <div class="fiches" id="fiches"></div>
+  </section>
+</main>
+<footer>Contenu tiré de tes fiches de cours manuscrites (religion p. 1 à 4, bonheur).</footer>
+</div>
+
+<script>
+{
+const REFS=[
+{id:'durk',th:'religion',a:'Durkheim',o:'Les Formes élémentaires de la vie religieuse',d:'1912',
+ idee:"La religion est une chose collective, indissociable d'une Église.",
+ pts:["Les croyances religieuses sont communes à un groupe qui les professe et pratique les rites qui en sont solidaires.","Elles font l'unité du groupe : les individus se sentent liés par une foi commune.","Même les cultes « privés » sont célébrés par une collectivité.","Il n'y a pas de religion sans Église (rapport entre religion et État) ; l'Église peut être nationale (Rome, Athènes…) ou internationale."],
+ warn:"La religion n'est pas qu'une affaire privée : elle est collective par nature."},
+{id:'marxR',th:'religion',a:'Marx',o:'Critique de la philosophie du droit de Hegel',d:'1844',
+ idee:"La religion est produite par un monde social injuste dont elle est la consolation.",
+ pts:["C'est l'homme qui fait la religion, pas l'inverse (chiasme qui crée un paradoxe).","L'homme, c'est « le monde de l'homme, l'État, la société » : ce monde à l'envers produit la religion.","La détresse religieuse est à la fois l'expression de la détresse réelle et une protestation contre elle : elle pousse à la soumission ou à la protestation.","La religion est « l'opium du peuple ».","Critiquer la religion = critiquer le monde injuste dont elle est le centre."],
+ warn:"La religion est liée à l'État et à la société : elle n'est pas qu'individuelle."},
+{id:'aug1',th:'religion',a:'Saint Augustin',o:'Les Confessions (le vol des poires)',d:'vers 400 apr. J.-C.',
+ idee:"Augustin s'accuse d'un vol commis sans raison, par goût du mal pour lui-même.",
+ pts:["Évêque d'Hippone.","La loi de Dieu est « gravée dans le cœur des hommes » et condamne le larcin (vol). Iniquité = injustice ; indigence = pauvreté.","Il a volé sans y être poussé par la misère : il possédait déjà mieux, donc aucune excuse.","Il a volé des poires pour les jeter aux porcs : il jouissait du vol et du péché, pas du fruit.","Il a « aimé sa faute » : il a aimé le mal pour le mal."],
+ warn:"La religion est ici une conscience intime : la loi divine est inscrite dans le cœur de chacun."},
+{id:'aug2',th:'religion',a:'Saint Augustin',o:'Les Confessions (la conversion)',d:'vers 400 apr. J.-C.',
+ idee:"La conversion d'Augustin, par la grâce, est la bouée de sauvetage de sa vie.",
+ pts:["Contexte : Augustin vit un grand combat entre le bien et le mal, la chair et l'esprit, dans un jardin de Milan, et pleure.","Il entend une voix d'enfant chanter « Prends et lis » et y voit un ordre divin d'ouvrir le livre (la Bible).","« Aussitôt une lumière rassurante dissipe les ténèbres de l'incertitude. »"],
+ warn:"La foi est vécue comme une expérience personnelle et intérieure : cela va dans le sens de la religion comme affaire privée."},
+{id:'spin',th:'religion',a:'Spinoza',o:'Traité théologico-politique',d:'1670',
+ idee:"La foi universelle se résume à quelques dogmes simples, centrés sur la justice et la charité.",
+ pts:["Tous les dogmes tendent à ce principe : il existe un Être suprême qui aime la justice et la charité, auquel on doit obéir en les pratiquant envers son prochain (une sorte de devoir).","Les dogmes sont peu nombreux : Dieu existe ; il est unique ; il est partout présent (omniprésence, omniscience) ; il a un droit suprême sur toutes choses."],
+ warn:"La religion est réduite à une morale pratique qui s'exerce envers autrui, donc dans la vie sociale."},
+{id:'rawls',th:'religion',a:'Rawls',o:'Théorie de la justice',d:'1971',
+ idee:"Il faut garantir une liberté de conscience égale pour tous.",
+ pts:["En position originelle, derrière le voile d'ignorance, les partenaires ignorent leurs convictions religieuses et ne savent pas s'ils seront majoritaires ou minoritaires.","Ils choisissent donc le principe qui protège l'intégrité de la liberté morale et religieuse.","Personne ne peut exiger que les autres reconnaissent ses croyances ou son autorité d'interprète.","Justice procédurale : le voile d'ignorance s'applique au domaine religieux. La position originelle n'a jamais existé : c'est une expérience de pensée (modèle intellectuel, idéal)."],
+ warn:"La liberté religieuse doit être garantie par les institutions : affaire privée (conscience) ET affaire publique (État)."},
+{id:'marxB',th:'bonheur',a:'Marx',o:'Critique de la philosophie du droit de Hegel',d:'1844',
+ idee:"La religion est un bonheur illusoire qui console d'un monde injuste.",
+ pts:["C'est l'homme qui fait la religion, et non l'inverse.","Elle est à la fois l'expression de la détresse réelle et une protestation : elle pousse à la soumission ou à la protestation, et non au bonheur.","« Opium du peuple » → malheur éternel."],
+ warn:"Abolir la religion, c'est exiger le bonheur réel, donc changer le monde qui a besoin d'illusions."},
+{id:'mill',th:'bonheur',a:'Mill',o:"L'Utilitarisme",d:'1863',
+ idee:"La confiance entre les hommes est la condition du bonheur : mentir est donc nuisible.",
+ pts:["Majeure : rien ne nuit plus au progrès, à la vertu et au bonheur que l'affaiblissement de la confiance.","Mineure (non dite) : un mensonge affaiblit la confiance.","Conclusion : le menteur est l'un des « pires ennemis » des hommes et de leur bonheur."],
+ warn:"Raisonnement en syllogisme : la mineure est sous-entendue."},
+{id:'marxT',th:'bonheur',a:'Marx',o:'Manuscrits de 1844',d:'1844',
+ idee:"Le travail aliéné rend l'ouvrier étranger à lui-même.",
+ pts:["Le travail lui est extérieur : il fait souffrir l'homme.","L'homme y est forcé ; le travail ne sert qu'à satisfaire des besoins hors de lui → il le fuit comme la peste.","Le produit du travail appartient à un autre = dépossession de soi.","L'ouvrier ne se sent libre que dans ses fonctions animales, et se sent animal dans ses fonctions humaines (le travail)."],
+ warn:"Marx dépasse Hegel : le travail extérieur rend malheureux, alors qu'il devrait affirmer l'homme et non le déposséder."},
+{id:'zhuang',th:'bonheur',a:'Tchouang-tseu (Zhuangzi)',o:'« Le boucher du prince Wen-houei »',d:'IVe siècle av. J.-C.',
+ idee:"La maîtrise technique, en accord avec la nature, est une voie vers la sérénité et la conservation de soi : le travail épanoui = bonheur.",
+ pts:["Le boucher progresse en suivant le Tao (voie de sagesse) : il voit d'abord le bœuf, puis plus rien, car il agit par l'esprit.","Il suit la nature de l'animal : son couteau ne s'use pas, contrairement au boucher ordinaire.","En agissant par l'esprit, il finit par « se divertir » : ses gestes ont un rythme musical, le travail devient un art.","Le travail l'épanouit au lieu de l'épuiser : bonheur comme maîtrise et plaisir de l'activité, à l'opposé du travail aliéné de Marx."],
+ warn:"La conservation de soi est source de bonheur : vivre sans forcer ni heurter le réel, se préserver, vivre longtemps. Sagesse : éviter ce qui use et abîme."},
+{id:'rouss',th:'bonheur',a:'Rousseau',o:"Discours sur l'origine et les fondements de l'inégalité parmi les hommes",d:'1755',
+ idee:"L'agriculture mène à la propriété, puis à la justice et aux inégalités.",
+ pts:["Histoire selon Rousseau : agriculture → partage des terres (propriété) → justice positive → métallurgie.","Le travail fonde le droit de propriété ; ce droit est différent du droit naturel.","Les talents sont inégaux, donc les inégalités naturelles grandissent : l'un gagne beaucoup, l'autre non → société de malheur et de dépendance.","Les inégalités amènent au non-bonheur. L'homme était naturellement bon ; la société le pervertit et le rend malheureux."],
+ warn:"Thèse de Rousseau : le progrès (travail, justice, propriété, société) ne rend pas l'homme plus heureux, il le pervertit."}
+];
+const DEFS=[
+{th:'religion',t:'Religion',d:"Ensemble de croyances portant sur la divinité, qui relie entre eux les hommes d'une même communauté. Elle est souvent associée à des pratiques rituelles, c'est-à-dire à un culte : c'est un lien entre l'homme et le divin."},
+{th:'religion',t:'Dogme',d:"Contenu d'enseignement fixe."},
+{th:'religion',t:'Religion et science',d:"La religion relève de la subjectivité et du croire (preuves insuffisantes, infalsifiables). La science relève de l'objectivité et du savoir (preuves falsifiables donc vérifiables) et repose sur l'intersubjectivité."},
+{th:'bonheur',t:'Bonheur',d:"État de sérénité, de bien-être durable, d'harmonie qu'on peut ressentir."}
+];
+const EXTRA=[
+['religion','Que veut dire « iniquité » ? et « indigence » ?','Iniquité = injustice. Indigence = pauvreté.'],
+['religion','Quelle phrase entend Augustin dans le jardin de Milan ?','Une voix d\'enfant qui chante « Prends et lis » : il y voit l\'ordre divin d\'ouvrir la Bible.'],
+['religion','Qu\'est-ce que le voile d\'ignorance (Rawls) ?','En position originelle, les partenaires ignorent leurs convictions et s\'ils seront majoritaires ou minoritaires : ils choisissent donc des principes justes pour tous. C\'est une expérience de pensée.'],
+['religion','Quels sont les dogmes de la foi universelle selon Spinoza ?','Dieu existe, il est unique, partout présent (omniprésent, omniscient), il a un droit suprême sur toutes choses, et on lui obéit en pratiquant la justice et la charité.'],
+['religion','Quelle figure de style dans « c\'est l\'homme qui fait la religion, et non la religion qui fait l\'homme » ?','Un chiasme, qui crée un paradoxe (Marx).'],
+['bonheur','Quelle est la mineure sous-entendue du syllogisme de Mill ?','Un mensonge affaiblit la confiance.'],
+['bonheur','Pourquoi le couteau du boucher de Zhuangzi ne s\'use-t-il pas ?','Parce qu\'il agit par l\'esprit et suit la nature de l\'animal (le Tao), sans forcer.'],
+['bonheur','Quelles sont les étapes de l\'histoire selon Rousseau ?','Agriculture → partage des terres (propriété) → justice positive → métallurgie.'],
+['bonheur','Zhuangzi et Marx : quelle opposition sur le travail ?','Pour Zhuangzi, le travail fait avec art et sans forcer épanouit (bonheur). Pour Marx, le travail aliéné dépossède l\'ouvrier et le rend malheureux.']
+];
+const CARDS=[
+ ...DEFS.map((x,i)=>({id:'def'+i,th:x.th,k:'Définition',q:'Définis : '+x.t,a:x.d})),
+ ...REFS.map(r=>({id:'i-'+r.id,th:r.th,k:r.a+' · '+r.d,q:'Idée principale : '+r.a+', '+r.o+' ?',a:r.idee,ul:r.pts})),
+ ...REFS.map(r=>({id:'w-'+r.id,th:r.th,k:'Remarque clé',q:'Que retenir de '+r.a+' ('+r.o+') pour le thème « '+r.th+' » ?',a:r.warn})),
+ ...EXTRA.map((x,i)=>({id:'x'+i,th:x[0],k:'Détail',q:x[1],a:x[2]}))
+];
+const QUIZ=[
+['religion','Selon Durkheim, la religion est avant tout…',['une chose collective, indissociable d\'une Église','une affaire purement intime','une illusion produite par l\'injustice','une morale de la charité'],'Durkheim (1912) : les croyances sont communes à un groupe et font son unité ; même les cultes « privés » sont célébrés par une collectivité.'],
+['religion','Qui écrit que la religion est « l\'opium du peuple » ?',['Marx','Durkheim','Spinoza','Rawls'],'Marx, Critique de la philosophie du droit de Hegel (1844).'],
+['religion','Pour Marx, la détresse religieuse est à la fois…',['l\'expression de la détresse réelle et une protestation contre elle','une preuve de l\'existence de Dieu et une consolation','une loi gravée dans le cœur et un devoir','un dogme et un culte'],'Elle pousse soit à la soumission, soit à la protestation.'],
+['religion','Pourquoi Augustin a-t-il volé des poires ?',['Par goût du mal pour lui-même','Parce qu\'il avait faim','Pour les donner aux pauvres','Pour obéir à ses parents'],'Il les a jetées aux porcs : il a « aimé sa faute », le mal pour le mal. Il ne manquait de rien : aucune excuse.'],
+['religion','Chez Augustin (vol des poires), la religion apparaît comme…',['une conscience intime : la loi divine est inscrite dans le cœur','une institution d\'État','une simple morale sociale','une expérience de pensée'],'La loi de Dieu est « gravée dans le cœur des hommes ».'],
+['religion','Où se déroule la conversion d\'Augustin ?',['Dans un jardin de Milan','À Hippone, dans son église','À Rome','À Athènes'],'Il y entend une voix d\'enfant : « Prends et lis ».'],
+['religion','Selon Spinoza, la foi universelle se résume à…',['quelques dogmes simples centrés sur la justice et la charité','l\'obéissance à une Église nationale','une expérience mystique personnelle','la protestation contre un monde injuste'],'Traité théologico-politique (1670) : la religion devient une morale pratique envers autrui.'],
+['religion','Quel attribut de Dieu ne figure PAS parmi les dogmes de Spinoza dans tes fiches ?',['Dieu punit les pauvres','Dieu est unique','Dieu est partout présent','Dieu a un droit suprême sur toutes choses'],'Dogmes : Dieu existe, est unique, omniprésent et omniscient, a un droit suprême sur toutes choses.'],
+['religion','Chez Rawls, les partenaires sont placés derrière…',['le voile d\'ignorance','le contrat social','la caverne','l\'Église'],'En position originelle, ils ignorent leurs convictions religieuses et s\'ils seront majoritaires ou minoritaires.'],
+['religion','La position originelle de Rawls est…',['une expérience de pensée qui n\'a jamais existé','un moment réel de l\'histoire','une cérémonie religieuse','une loi de l\'État'],'C\'est un modèle intellectuel, un idéal : justice procédurale.'],
+['religion','Pour Rawls, la liberté religieuse est…',['à la fois une affaire privée (conscience) et publique (garantie par l\'État)','uniquement une affaire privée','uniquement une affaire de l\'Église','à interdire pour garantir la justice'],'Elle doit être garantie par les institutions.'],
+['religion','Quelle différence entre religion et science ?',['La religion relève du croire (infalsifiable), la science du savoir (falsifiable, vérifiable)','La science relève de la foi, la religion de la preuve','Aucune : ce sont deux savoirs','La religion est intersubjective, la science subjective'],'La science repose sur l\'objectivité et l\'intersubjectivité.'],
+['religion','Un « dogme », c\'est…',['un contenu d\'enseignement fixe','un rite collectif','une prière personnelle','une hypothèse scientifique'],'Définition de tes fiches.'],
+['bonheur','Comment définir le bonheur ?',['Un état de sérénité, de bien-être durable, d\'harmonie','Un plaisir intense et bref','La satisfaction de tous ses désirs','L\'absence de travail'],'Définition de tes fiches : le bonheur est DURABLE.'],
+['bonheur','Pour Marx, la religion est…',['un bonheur illusoire qui console d\'un monde injuste','la condition du vrai bonheur','une sagesse de la conservation de soi','un devoir de charité'],'Abolir la religion = exiger le bonheur réel, donc changer le monde.'],
+['bonheur','Selon Mill, quelle est la condition du bonheur ?',['La confiance entre les hommes','La propriété','La religion','Le travail fait avec art'],'L\'Utilitarisme (1863) : le mensonge affaiblit la confiance, il est donc nuisible.'],
+['bonheur','Dans le syllogisme de Mill, quelle prémisse n\'est pas dite ?',['La mineure : un mensonge affaiblit la confiance','La majeure : la confiance est utile au bonheur','La conclusion : le menteur est un ennemi','Aucune'],'La mineure est sous-entendue.'],
+['bonheur','Selon Mill, le menteur est…',['l\'un des « pires ennemis » des hommes et du bonheur','excusable s\'il ment pour une bonne cause','un homme aliéné','naturellement bon'],'Conclusion du syllogisme de Mill : le mensonge détruit la confiance, donc le bonheur.'],
+['bonheur','Que dit Marx du travail aliéné (Manuscrits de 1844) ?',['Il rend l\'ouvrier étranger à lui-même','Il est la source du bonheur','Il fonde le droit de propriété','Il permet de suivre le Tao'],'Le produit du travail appartient à un autre : dépossession de soi.'],
+['bonheur','Selon Marx, l\'ouvrier aliéné se sent libre…',['seulement dans ses fonctions animales','seulement au travail','seulement à l\'église','partout'],'Et il se sent animal dans ses fonctions humaines (le travail).'],
+['bonheur','Le boucher de Zhuangzi progresse en suivant…',['le Tao, la voie de sagesse','les ordres du prince','la loi de Dieu','le voile d\'ignorance'],'Il agit par l\'esprit, suit la nature de l\'animal : son couteau ne s\'use pas.'],
+['bonheur','Pour Zhuangzi, le bonheur dans le travail vient…',['de la maîtrise technique en accord avec la nature, sans forcer','de la quantité produite','du salaire','de la propriété des outils'],'Le travail devient un art (rythme musical) : il épanouit au lieu d\'épuiser.'],
+['bonheur','Quelle sagesse retenir du boucher ?',['Éviter ce qui use et abîme pour se conserver','Travailler toujours plus vite','Posséder davantage','Se soumettre à la religion'],'La conservation de soi est source de bonheur : vivre sans heurter le réel.'],
+['bonheur','Selon Rousseau, qu\'est-ce qui mène à la propriété ?',['L\'agriculture (partage des terres)','La religion','La métallurgie seule','Le contrat de confiance'],'Agriculture → propriété → justice positive → métallurgie.'],
+['bonheur','Thèse de Rousseau sur le progrès :',['il ne rend pas l\'homme plus heureux, il le pervertit','il rend l\'homme plus heureux','il est indifférent au bonheur','il supprime les inégalités'],'L\'homme est naturellement bon ; la société le pervertit et le rend malheureux.'],
+['bonheur','Pour Rousseau, les inégalités viennent notamment…',['des talents inégaux, qui font que l\'un gagne beaucoup et l\'autre non','de la volonté de Dieu','du mensonge','du voile d\'ignorance'],'Elles dessinent une société de malheur et de dépendance.'],
+['bonheur','Quel auteur oppose-t-on au travail aliéné de Marx ?',['Zhuangzi','Mill','Spinoza','Durkheim'],'Le boucher de Zhuangzi : un travail accompli avec art, sans forcer.']
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let theme=store.get('philo-th','all');
+let box=store.get('philo-box',{}); // id -> 0 (à revoir) .. 3 (maîtrisée)
+const inTh=x=>theme==='all'||x.th===theme;
+
+function progress(){
+  const cs=CARDS.filter(inTh),n=cs.filter(c=>(box[c.id]||0)>=2).length;
+  $('#progtxt').textContent=n+' / '+cs.length+' cartes maîtrisées';
+  $('#progbar').style.width=(cs.length?100*n/cs.length:0)+'%';
+}
+
+// ---- cartes
+let order=[],pos=0,weak=false;
+function buildDeck(){
+  let cs=CARDS.filter(inTh);
+  if(weak){const w=cs.filter(c=>(box[c.id]||0)<2);if(w.length)cs=w}
+  order=cs.map(c=>c.id);pos=0;showCard();
+}
+function showCard(){
+  const c=CARDS.find(x=>x.id===order[pos]);if(!c)return;
+  $('#flip').classList.remove('on');
+  $('#front').innerHTML='<span class="k">'+esc(c.k)+'</span><div class="q">'+esc(c.q)+'</div><span class="hint">Retourne la carte pour voir la réponse</span>';
+  $('#back').innerHTML='<span class="k">Réponse</span><div class="a"><span class="mark">'+esc(c.a)+'</span></div>'+(c.ul?'<ul>'+c.ul.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'');
+  $('#cpos').textContent='Carte '+(pos+1)+' / '+order.length+(weak?' · à revoir':'');
+  const lab=c.id in box?['À revoir','À revoir','Presque','Maîtrisée'][box[c.id]]:'Nouvelle';
+  $('#cbox').innerHTML='<span>'+lab+'</span>';
+}
+function rate(ok){
+  const id=order[pos];const b=box[id]||0;
+  box[id]=ok?Math.min(3,b+1):1;store.set('philo-box',box);progress();
+  next();
+}
+function next(){pos=(pos+1)%order.length;showCard()}
+function prev(){pos=(pos-1+order.length)%order.length;showCard()}
+$('#flip').onclick=()=>$('#flip').classList.toggle('on');
+$('#cnext').onclick=next;$('#cprev').onclick=prev;
+$('#cok').onclick=()=>rate(true);$('#cko').onclick=()=>rate(false);
+$('#cshuf').onclick=()=>{order=shuffle(order);pos=0;showCard()};
+$('#cweak').onclick=()=>{weak=!weak;$('#cweak').textContent=weak?'Toutes les cartes':'Seulement celles à revoir';buildDeck()};
+$('#creset').onclick=()=>{if($('#creset').dataset.c){box={};store.set('philo-box',box);progress();showCard();$('#creset').textContent='Remettre à zéro';delete $('#creset').dataset.c}else{$('#creset').dataset.c=1;$('#creset').textContent='Confirmer la remise à zéro'}};
+document.addEventListener('keydown',e=>{
+  if($('#v-cartes').hidden||e.target.matches('input'))return;
+  if(e.key===' '||e.key==='Enter'){if(e.target.closest('button')&&e.target.id!=='flip')return;e.preventDefault();$('#flip').classList.toggle('on')}
+  if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();
+});
+
+// ---- quiz
+let qs=[],qi=0,qok=0,qmiss=[],qcat=store.get('philo-qcat','idees');
+const CATN={idees:'Idées',auteurs:'Auteurs',dates:'Dates',mix:'Mélange'};
+const uniq=a=>[...new Set(a)];
+const G=o=>o.startsWith('«')?o:'« '+o+' »';
+const pickOthers=(pool,good,n=3)=>shuffle(uniq(pool).filter(x=>x!==good)).slice(0,n);
+function genQuestions(){
+  const refs=REFS.filter(inTh),all=REFS;
+  const Q=[];
+  // DATES
+  for(const r of refs){
+    Q.push({c:'dates',q:'Quand '+r.a+' a-t-il écrit '+G(r.o)+' ?',good:r.d,opts:[r.d,...pickOthers(all.map(x=>x.d),r.d)],ex:r.a+', '+r.o+' : '+r.d+'.'});
+    const same=all.filter(x=>x.d===r.d&&x.a!==r.a);
+    if(!same.length&&all.filter(x=>x.d===r.d).length===1)
+      Q.push({c:'dates',q:'Quelle œuvre date de '+r.d+' ?',good:r.o,opts:[r.o,...pickOthers(all.filter(x=>x.d!==r.d).map(x=>x.o),r.o)],ex:r.o+' ('+r.a+'), '+r.d+'.'});
+  }
+  const sorted=[...all].filter(x=>x.id!=='aug2'&&x.id!=='marxB'&&x.id!=='marxT');
+  for(let k=0;k<3;k++){
+    const four=shuffle(sorted).slice(0,4),yr=x=>({'vers 400 apr. J.-C.':400,'IVe siècle av. J.-C.':-350}[x.d]??+x.d);
+    const first=[...four].sort((a,b)=>yr(a)-yr(b))[0];
+    Q.push({c:'dates',q:'Lequel de ces textes est le plus ancien ?',good:first.a+', '+first.o,opts:shuffle(four.map(x=>x.a+', '+x.o)),ex:four.sort((a,b)=>yr(a)-yr(b)).map(x=>x.a+' ('+x.d+')').join(' → ')+'.'});
+  }
+  // AUTEURS
+  const names=all.map(x=>x.a);
+  for(const r of refs){
+    Q.push({c:'auteurs',q:'Qui a écrit '+G(r.o)+' ?',good:r.a,opts:[r.a,...pickOthers(names,r.a)],ex:r.o+' : '+r.a+' ('+r.d+').'});
+    Q.push({c:'auteurs',q:'À quel auteur doit-on cette idée : « '+r.idee+' »',good:r.a,opts:[r.a,...pickOthers(names,r.a)],ex:r.a+', '+r.o+'.'});
+  }
+  Q.push({c:'auteurs',th:'religion',q:'Qui écrit que la religion est « l\'opium du peuple » ?',good:'Marx',opts:['Marx','Durkheim','Spinoza','Rawls'],ex:'Marx, Critique de la philosophie du droit de Hegel (1844).'});
+  Q.push({c:'auteurs',th:'religion',q:'Quel auteur a imaginé le « voile d\'ignorance » ?',good:'Rawls',opts:['Rawls','Rousseau','Spinoza','Mill'],ex:'Rawls, Théorie de la justice (1971).'});
+  Q.push({c:'auteurs',th:'bonheur',q:'Quel auteur raconte l\'histoire d\'un boucher qui suit le Tao ?',good:'Tchouang-tseu (Zhuangzi)',opts:['Tchouang-tseu (Zhuangzi)','Marx','Rousseau','Mill'],ex:'« Le boucher du prince Wen-houei », IVe siècle av. J.-C.'});
+  Q.push({c:'auteurs',th:'religion',q:'Quel auteur était évêque d\'Hippone ?',good:'Saint Augustin',opts:['Saint Augustin','Spinoza','Durkheim','Rousseau'],ex:'Saint Augustin, auteur des Confessions.'});
+  // IDÉES
+  for(const r of refs){
+    const pool=all.filter(x=>x.a!==r.a&&(x.th===r.th||Math.random()<.3)).map(x=>x.idee);
+    Q.push({c:'idees',q:'Quelle est l\'idée principale de '+r.a+' dans '+G(r.o)+' ?',good:r.idee,opts:[r.idee,...pickOthers(pool,r.idee)],ex:r.warn});
+  }
+  for(const q of QUIZ) Q.push({c:'idees',th:q[0],q:q[1],good:q[2][0],opts:q[2],ex:q[3]});
+  return Q.filter(q=>!q.th||theme==='all'||q.th===theme).map(q=>({...q,opts:shuffle(q.opts)}));
+}
+function newQuiz(){
+  document.querySelectorAll('.qcat').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===qcat));
+  const all=genQuestions();
+  qs=shuffle(qcat==='mix'?all:all.filter(q=>q.c===qcat)).slice(0,10);
+  qi=0;qok=0;qmiss=[];showQ();
+}
+document.querySelectorAll('.qcat').forEach(b=>b.onclick=()=>{qcat=b.dataset.c;store.set('philo-qcat',qcat);newQuiz()});
+function showQ(){
+  const el=$('#quiz');
+  if(qi>=qs.length){
+    const bk='philo-best-'+theme+'-'+qcat,best=store.get(bk,0);if(qok>best)store.set(bk,qok);
+    el.innerHTML='<div class="qtop"><span>Résultat · '+CATN[qcat]+'</span><span>Meilleur score : '+Math.max(best,qok)+' / '+qs.length+'</span></div><div class="score">'+qok+' / '+qs.length+'</div><p>'+(qok>=8?'Excellent, tu maîtrises !':qok>=5?'Pas mal, revois les erreurs ci-dessous.':'Repasse par les cartes puis retente le quiz.')+'</p>'+
+    (qmiss.length?'<p><b>À revoir :</b></p><ul class="miss">'+qmiss.map(m=>'<li>'+esc(m.q)+' → <span class="mark">'+esc(m.good)+'</span></li>').join('')+'</ul>':'')+
+    '<div class="row" style="margin-top:18px"><button class="btn main" id="qagain">Nouveau quiz</button></div>';
+    $('#qagain').onclick=newQuiz;return;
+  }
+  const q=qs[qi];
+  el.innerHTML='<div class="qtop"><span><span class="cat">'+CATN[q.c]+'</span> · Question '+(qi+1)+' / '+qs.length+'</span><span>Score : '+qok+'</span></div><p class="qq">'+esc(q.q)+'</p><div class="opts">'+q.opts.map((o,i)=>'<button class="opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div><div id="qx"></div>';
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const pick=q.opts[+b.dataset.i],ok=pick===q.good;
+    if(ok)qok++;else qmiss.push(q);
+    el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.i]===q.good)x.classList.add('good')});
+    if(!ok)b.classList.add('bad');
+    $('#qx').innerHTML='<div class="expl"><b>'+(ok?'Bonne réponse.':'Raté.')+'</b> '+esc(q.ex)+'</div><div class="row" style="margin-top:14px"><button class="btn main" id="qnext">'+(qi+1<qs.length?'Question suivante →':'Voir mon score')+'</button></div>';
+    $('#qnext').onclick=()=>{qi++;showQ()};$('#qnext').focus();
+  });
+}
+
+// ---- associer
+let msel=null,mdone=0,merr=0,mset=[];
+function newMatch(){
+  mset=shuffle(REFS.filter(inTh)).slice(0,5);msel=null;mdone=0;merr=0;
+  $('#mleft').innerHTML=shuffle(mset).map(r=>'<button class="it" data-id="'+r.id+'">'+esc(r.a)+'<small>'+esc(r.o)+' · '+esc(r.d)+'</small></button>').join('');
+  $('#mright').innerHTML=shuffle(mset).map(r=>'<button class="it" data-id="'+r.id+'">'+esc(r.idee)+'</button>').join('');
+  $('#mres').textContent='';
+  document.querySelectorAll('#mleft .it').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;document.querySelectorAll('#mleft .it').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');msel=b});
+  document.querySelectorAll('#mright .it').forEach(b=>b.onclick=()=>{
+    if(!msel||b.classList.contains('done'))return;
+    if(b.dataset.id===msel.dataset.id){[b,msel].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});msel=null;mdone++;
+      if(mdone===mset.length)$('#mres').textContent='Terminé avec '+merr+' erreur'+(merr>1?'s':'')+' !';}
+    else{merr++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),500)}
+  });
+}
+$('#mnew').onclick=newMatch;
+
+// ---- fiches
+function renderFiches(){
+  const s=$('#fsearch').value.trim().toLowerCase();
+  const hit=t=>!s||t.toLowerCase().includes(s);
+  $('#defs').innerHTML=DEFS.filter(inTh).filter(d=>hit(d.t+d.d)).map(d=>'<div class="def"><b>'+esc(d.t)+'</b> : '+esc(d.d)+'</div>').join('');
+  $('#fiches').innerHTML=REFS.filter(inTh).filter(r=>hit([r.a,r.o,r.idee,r.warn,...r.pts].join(' '))).map(r=>
+   '<article class="fiche"><span class="tag">'+(r.th==='religion'?'Religion':'Bonheur')+'</span><h3>'+esc(r.a)+'</h3><p class="ow"><i>'+esc(r.o)+'</i> · '+esc(r.d)+'</p><p><span class="mark">'+esc(r.idee)+'</span></p><ul>'+r.pts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><p class="warn">'+esc(r.warn)+'</p></article>').join('')||'<p>Aucun résultat.</p>';
+}
+$('#fsearch').oninput=renderFiches;
+
+// ---- navigation
+function setTheme(t){theme=t;store.set('philo-th',t);document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.th===t));progress();buildDeck();newQuiz();newMatch();renderFiches()}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>setTheme(c.dataset.th));
+const VIEWS=['cartes','quiz','associer','fiches'];
+function show(v){if(!VIEWS.includes(v))v='cartes';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v))}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{location.hash=t.dataset.v;show(t.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+setTheme(theme);show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
