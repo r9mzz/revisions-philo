@@ -2,9 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11162a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Philo">
 <title>Révisions philo : religion, bonheur, justice</title>
-<meta name="claude:search" content="Outil de révision de philosophie sur la religion, le bonheur et la justice : cartes mémoire à retourner, quiz à choix multiples corrigés par catégorie (idées, auteurs, dates), jeu d'association auteur-idée et fiches de cours. Style cahier à petits carreaux avec surligneurs. Flashcards, QCM, révision du bac de philo (Durkheim, Marx, Augustin, Spinoza, Rawls, Mill, Zhuangzi, Rousseau, Platon, Hans Jonas).">
+<meta name="claude:search" content="Outil de révision de philosophie sur la religion, le bonheur et la justice : cartes mémoire à retourner et à faire glisser, adaptées au téléphone, quiz à choix multiples corrigés par catégorie (idées, auteurs, dates), jeu d'association auteur-idée et fiches de cours. Style cahier à petits carreaux avec surligneurs. Flashcards, QCM, révision du bac de philo (Durkheim, Marx, Augustin, Spinoza, Rawls, Mill, Zhuangzi, Rousseau, Platon, Hans Jonas).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
@@ -99,6 +104,40 @@ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradien
 .fiche ul{padding-left:18px;margin:10px 0}
 .warn{border-left:4px solid var(--ko);padding:6px 10px;background:var(--kobg);border-radius:0 8px 8px 0;font-size:15px}
 footer{color:var(--soft);font-size:14px;padding-bottom:30px}
+button,.flip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mob{display:none}
+@media(max-width:600px){
+ .wrap{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+ header{padding-top:max(14px,env(safe-area-inset-top))}
+ h1{font-size:23px;margin-bottom:10px}
+ .sub,.desk{display:none}.mob{display:block;text-align:center}
+ .bar{flex-direction:column;align-items:stretch;gap:8px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px}
+ .chip{flex:1 0 auto;min-height:40px;padding:6px 12px;font-size:15px}
+ .prog{justify-content:space-between}.track{flex:1}
+ .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);border-top:2px solid var(--line);border-bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;z-index:20;box-shadow:0 -6px 18px -12px rgba(20,30,70,.4)}
+ .tab{min-height:58px;padding:6px 2px;font-size:15px;border-bottom:0;border-top:4px solid transparent;margin:0}
+ .tab[aria-selected=true]{border-top-color:var(--pink);border-bottom:0}
+ main{padding:14px 0 calc(96px + env(safe-area-inset-bottom))}
+ footer{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .deck{gap:10px}
+ main{padding-top:10px}
+ .flip{aspect-ratio:auto;height:clamp(270px,calc(100svh - 350px),440px);min-height:0}
+ .face{padding:20px 18px}
+ .ctrl{display:grid;grid-template-columns:52px 1fr 1fr 52px;width:100%;gap:8px}
+ .ctrl .btn{min-height:54px;padding:8px 4px;font-size:16px}
+ #cprev,#cnext{font-size:0}#cprev::after{content:"←";font-size:20px}#cnext::after{content:"→";font-size:20px}
+ .tools{justify-content:center;gap:6px}.tools .btn{min-height:40px;padding:6px 10px;font-size:14px}
+ .qcats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+ .qcat{min-height:46px;padding:6px 4px;text-align:center}.qcat small{display:none}.qcat b{font-size:17px}
+ .qcard{padding:16px 14px;border-radius:14px}
+ .opt{min-height:54px}
+ .match{display:block}
+ #mleft{display:flex;overflow-x:auto;gap:8px;position:sticky;top:0;z-index:4;background:var(--bg);padding:6px 0 10px;scrollbar-width:none}
+ #mleft .it{flex:0 0 auto;max-width:200px;min-height:52px}
+ #mleft .it small{display:none}
+ #mright{margin-top:4px}
+}
 @media (prefers-reduced-motion:reduce){.inner,.track i{transition:none}}
 </style>
 </head>
@@ -131,18 +170,19 @@ footer{color:var(--soft);font-size:14px;padding-bottom:30px}
       <div class="flip" id="flip" tabindex="0" role="button" aria-label="Retourner la carte">
         <div class="inner"><div class="face front" id="front"></div><div class="face back" id="back"></div></div>
       </div>
-      <div class="row">
+      <div class="row ctrl">
         <button class="btn" id="cprev">← Précédente</button>
         <button class="btn ko" id="cko">À revoir</button>
         <button class="btn ok" id="cok">Je sais</button>
         <button class="btn" id="cnext">Suivante →</button>
       </div>
-      <div class="row">
+      <div class="row tools">
         <button class="btn" id="cshuf">Mélanger</button>
         <button class="btn" id="cweak">Seulement celles à revoir</button>
         <button class="btn" id="creset">Remettre à zéro</button>
       </div>
-      <p class="hint">Clique sur la carte ou appuie sur Espace pour la retourner · flèches ← → pour naviguer.</p>
+      <p class="hint desk">Clique sur la carte ou appuie sur Espace pour la retourner · flèches ← → pour naviguer.</p>
+      <p class="hint mob">Touche la carte pour la retourner · glisse à gauche ou à droite pour changer de carte.</p>
     </div>
   </section>
 
@@ -157,7 +197,7 @@ footer{color:var(--soft);font-size:14px;padding-bottom:30px}
   </section>
 
   <section id="v-associer" hidden>
-    <p class="hint" style="text-align:center">Clique sur un auteur, puis sur l'idée qui lui correspond.</p>
+    <p class="hint" style="text-align:center">Touche un auteur, puis sur l'idée qui lui correspond.</p>
     <div class="match"><div class="col" id="mleft"></div><div class="col" id="mright"></div></div>
     <div class="row" style="justify-content:center;margin-top:18px"><span id="mres" class="prog"></span><button class="btn main" id="mnew">Nouvelle série</button></div>
   </section>
@@ -345,7 +385,10 @@ function rate(ok){
 }
 function next(){pos=(pos+1)%order.length;showCard()}
 function prev(){pos=(pos-1+order.length)%order.length;showCard()}
-$('#flip').onclick=()=>$('#flip').classList.toggle('on');
+let sx=0,sy=0,swiped=false;
+$('#flip').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;swiped=false},{passive:true});
+$('#flip').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){swiped=true;dx<0?next():prev()}},{passive:true});
+$('#flip').onclick=()=>{if(swiped){swiped=false;return}$('#flip').classList.toggle('on')};
 $('#cnext').onclick=next;$('#cprev').onclick=prev;
 $('#cok').onclick=()=>rate(true);$('#cko').onclick=()=>rate(false);
 $('#cshuf').onclick=()=>{order=shuffle(order);pos=0;showCard()};
@@ -421,7 +464,7 @@ function showQ(){
     el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(q.opts[+x.dataset.i]===q.good)x.classList.add('good')});
     if(!ok)b.classList.add('bad');
     $('#qx').innerHTML='<div class="expl"><b>'+(ok?'Bonne réponse.':'Raté.')+'</b> '+esc(q.ex)+'</div><div class="row" style="margin-top:14px"><button class="btn main" id="qnext">'+(qi+1<qs.length?'Question suivante →':'Voir mon score')+'</button></div>';
-    $('#qnext').onclick=()=>{qi++;showQ()};$('#qnext').focus();
+    $('#qnext').onclick=()=>{qi++;showQ();$('#quiz').scrollIntoView({block:'nearest',behavior:'smooth'})};$('#qnext').focus({preventScroll:true});$('#qx').scrollIntoView({block:'nearest',behavior:'smooth'});
   });
 }
 
