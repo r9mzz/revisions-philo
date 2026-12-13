@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Révisions philo : religion et bonheur</title>
-<meta name="claude:search" content="Outil de révision de philosophie sur la religion et le bonheur : cartes mémoire à retourner, quiz à choix multiples corrigés par catégorie (idées, auteurs, dates), jeu d'association auteur-idée et fiches de cours. Style cahier à petits carreaux avec surligneurs. Flashcards, QCM, révision du bac de philo (Durkheim, Marx, Augustin, Spinoza, Rawls, Mill, Zhuangzi, Rousseau).">
+<title>Révisions philo : religion, bonheur, justice</title>
+<meta name="claude:search" content="Outil de révision de philosophie sur la religion, le bonheur et la justice : cartes mémoire à retourner, quiz à choix multiples corrigés par catégorie (idées, auteurs, dates), jeu d'association auteur-idée et fiches de cours. Style cahier à petits carreaux avec surligneurs. Flashcards, QCM, révision du bac de philo (Durkheim, Marx, Augustin, Spinoza, Rawls, Mill, Zhuangzi, Rousseau, Platon, Hans Jonas).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
@@ -105,13 +105,14 @@ footer{color:var(--soft);font-size:14px;padding-bottom:30px}
 <body>
 <div class="wrap">
 <header>
-  <h1>Philo : religion et bonheur</h1>
+  <h1>Philo : religion, bonheur, justice</h1>
   <p class="sub">Tes fiches transformées en <span class="mark">cartes mémoire</span>, en <span class="mark">quiz</span> et en jeu d'association. Ta progression reste enregistrée dans ce navigateur.</p>
   <div class="bar">
     <div class="chips" role="group" aria-label="Thème">
       <button class="chip" data-th="all" aria-pressed="true">Tout</button>
       <button class="chip" data-th="religion" aria-pressed="false">Religion</button>
       <button class="chip" data-th="bonheur" aria-pressed="false">Bonheur</button>
+      <button class="chip" data-th="justice" aria-pressed="false">Justice</button>
     </div>
     <div class="prog"><span id="progtxt">0 carte maîtrisée</span><span class="track"><i id="progbar"></i></span></div>
   </div>
@@ -167,7 +168,7 @@ footer{color:var(--soft);font-size:14px;padding-bottom:30px}
     <div class="fiches" id="fiches"></div>
   </section>
 </main>
-<footer>Contenu tiré de tes fiches de cours manuscrites (religion p. 1 à 4, bonheur).</footer>
+<footer>Contenu tiré de tes fiches de cours manuscrites (religion p. 1 à 4, bonheur, justice).</footer>
 </div>
 
 <script>
@@ -216,13 +217,34 @@ const REFS=[
 {id:'rouss',th:'bonheur',a:'Rousseau',o:"Discours sur l'origine et les fondements de l'inégalité parmi les hommes",d:'1755',
  idee:"L'agriculture mène à la propriété, puis à la justice et aux inégalités.",
  pts:["Histoire selon Rousseau : agriculture → partage des terres (propriété) → justice positive → métallurgie.","Le travail fonde le droit de propriété ; ce droit est différent du droit naturel.","Les talents sont inégaux, donc les inégalités naturelles grandissent : l'un gagne beaucoup, l'autre non → société de malheur et de dépendance.","Les inégalités amènent au non-bonheur. L'homme était naturellement bon ; la société le pervertit et le rend malheureux."],
- warn:"Thèse de Rousseau : le progrès (travail, justice, propriété, société) ne rend pas l'homme plus heureux, il le pervertit."}
+ warn:"Thèse de Rousseau : le progrès (travail, justice, propriété, société) ne rend pas l'homme plus heureux, il le pervertit."},
+{id:'rousJ',th:'justice',a:'Rousseau',o:"Discours sur l'origine et les fondements de l'inégalité parmi les hommes",d:'1755',
+ idee:"Les inégalités sociales sont principalement construites par les hommes.",
+ pts:["Avec la société apparaît l'agriculture, qui entraîne la propriété et la division du travail.","Cela fait apparaître la justice positive, pour protéger les propriétaires.","Inégalité naturelle : un homme fort, ingénieux, adroit, qui travaille autant qu'un autre, gagne pourtant davantage."],
+ warn:"La justice positive naît pour protéger la propriété : elle fige des inégalités que les hommes ont eux-mêmes construites."},
+{id:'marxJ',th:'justice',a:'Marx',o:'Manuscrits de 1844',d:'1844',
+ idee:"Dans le système capitaliste, le travailleur est dépossédé du produit de son travail et subit une forme d'aliénation.",
+ pts:["Le travailleur travaille sous la contrainte de la nécessité.","Il ne possède pas ce qu'il produit : cela appartient au patron."],
+ warn:"Une société ne peut pas être considérée comme juste si elle repose sur des rapports économiques dans lesquels certains profitent du travail des autres."},
+{id:'rawlsJ',th:'justice',a:'Rawls',o:'Théorie de la justice',d:'1971',
+ idee:"Une société juste est une société dont les termes de la justice et les institutions sont organisés de manière désintéressée.",
+ pts:["Voile d'ignorance : les individus définissent les règles de la société sans connaître leur position dans celle-ci. Ils seront donc désintéressés.","Chaque individu doit bénéficier des mêmes libertés fondamentales.","Les inégalités sociales et économiques sont acceptables si les postes et positions sont accessibles à tous, et si elles profitent au maximum de personnes."],
+ warn:"Deux conditions pour qu'une inégalité soit juste : des positions ouvertes à tous, et un bénéfice pour le plus grand nombre."},
+{id:'jonas',th:'justice',a:'Hans Jonas',o:'Le Principe responsabilité',d:'1979',
+ idee:"La nature possède une valeur propre et mérite une considération morale, indépendamment de son utilité pour l'homme.",
+ pts:["L'homme a un devoir envers la nature.","Le texte remet en question la conception anthropocentrique que l'homme a depuis longtemps."],
+ warn:"La justice ne concerne plus seulement les hommes entre eux : elle s'étend à la nature (anthropocentrisme remis en cause)."},
+{id:'platon',th:'justice',a:'Platon',o:'La République',d:'IVe siècle av. J.-C.',
+ idee:"La justice consiste à ce que chaque partie remplisse correctement sa fonction, sans empiéter sur celle des autres.",
+ pts:["Une société est juste quand chacun accomplit la tâche qui lui correspond.","Chaque individu a des aptitudes différentes : sa fonction doit être choisie en fonction de celles-ci."],
+ warn:"Chez Platon, la justice est une harmonie : chacun à sa place, selon ses aptitudes."}
 ];
 const DEFS=[
 {th:'religion',t:'Religion',d:"Ensemble de croyances portant sur la divinité, qui relie entre eux les hommes d'une même communauté. Elle est souvent associée à des pratiques rituelles, c'est-à-dire à un culte : c'est un lien entre l'homme et le divin."},
 {th:'religion',t:'Dogme',d:"Contenu d'enseignement fixe."},
 {th:'religion',t:'Religion et science',d:"La religion relève de la subjectivité et du croire (preuves insuffisantes, infalsifiables). La science relève de l'objectivité et du savoir (preuves falsifiables donc vérifiables) et repose sur l'intersubjectivité."},
-{th:'bonheur',t:'Bonheur',d:"État de sérénité, de bien-être durable, d'harmonie qu'on peut ressentir."}
+{th:'bonheur',t:'Bonheur',d:"État de sérénité, de bien-être durable, d'harmonie qu'on peut ressentir."},
+{th:'justice',t:'Justice',d:"Valeur selon laquelle chacun obtient ce qui lui est dû : soit selon une égalité arithmétique, soit selon une égalité proportionnelle."}
 ];
 const EXTRA=[
 ['religion','Que veut dire « iniquité » ? et « indigence » ?','Iniquité = injustice. Indigence = pauvreté.'],
@@ -233,7 +255,12 @@ const EXTRA=[
 ['bonheur','Quelle est la mineure sous-entendue du syllogisme de Mill ?','Un mensonge affaiblit la confiance.'],
 ['bonheur','Pourquoi le couteau du boucher de Zhuangzi ne s\'use-t-il pas ?','Parce qu\'il agit par l\'esprit et suit la nature de l\'animal (le Tao), sans forcer.'],
 ['bonheur','Quelles sont les étapes de l\'histoire selon Rousseau ?','Agriculture → partage des terres (propriété) → justice positive → métallurgie.'],
-['bonheur','Zhuangzi et Marx : quelle opposition sur le travail ?','Pour Zhuangzi, le travail fait avec art et sans forcer épanouit (bonheur). Pour Marx, le travail aliéné dépossède l\'ouvrier et le rend malheureux.']
+['bonheur','Zhuangzi et Marx : quelle opposition sur le travail ?','Pour Zhuangzi, le travail fait avec art et sans forcer épanouit (bonheur). Pour Marx, le travail aliéné dépossède l\'ouvrier et le rend malheureux.'],
+['justice','Quelles sont les deux formes d\'égalité dans la définition de la justice ?','L\'égalité arithmétique (la même chose pour tous) et l\'égalité proportionnelle (selon le mérite ou le besoin de chacun).'],
+['justice','À quelles conditions une inégalité est-elle acceptable selon Rawls ?','Si les postes et positions sont accessibles à tous, et si elle profite au maximum de personnes.'],
+['justice','Pourquoi la justice positive apparaît-elle selon Rousseau ?','Pour protéger les propriétaires : l\'agriculture a entraîné la propriété et la division du travail.'],
+['justice','Que signifie « anthropocentrique » (Jonas) ?','Qui place l\'homme au centre de tout : Jonas le remet en question, car la nature a une valeur propre.'],
+['justice','Comment Platon définit-il une société juste ?','Une société où chacun accomplit la tâche qui lui correspond, selon ses aptitudes, sans empiéter sur celle des autres.']
 ];
 const CARDS=[
  ...DEFS.map((x,i)=>({id:'def'+i,th:x.th,k:'Définition',q:'Définis : '+x.t,a:x.d})),
@@ -268,7 +295,17 @@ const QUIZ=[
 ['bonheur','Selon Rousseau, qu\'est-ce qui mène à la propriété ?',['L\'agriculture (partage des terres)','La religion','La métallurgie seule','Le contrat de confiance'],'Agriculture → propriété → justice positive → métallurgie.'],
 ['bonheur','Thèse de Rousseau sur le progrès :',['il ne rend pas l\'homme plus heureux, il le pervertit','il rend l\'homme plus heureux','il est indifférent au bonheur','il supprime les inégalités'],'L\'homme est naturellement bon ; la société le pervertit et le rend malheureux.'],
 ['bonheur','Pour Rousseau, les inégalités viennent notamment…',['des talents inégaux, qui font que l\'un gagne beaucoup et l\'autre non','de la volonté de Dieu','du mensonge','du voile d\'ignorance'],'Elles dessinent une société de malheur et de dépendance.'],
-['bonheur','Quel auteur oppose-t-on au travail aliéné de Marx ?',['Zhuangzi','Mill','Spinoza','Durkheim'],'Le boucher de Zhuangzi : un travail accompli avec art, sans forcer.']
+['bonheur','Quel auteur oppose-t-on au travail aliéné de Marx ?',['Zhuangzi','Mill','Spinoza','Durkheim'],'Le boucher de Zhuangzi : un travail accompli avec art, sans forcer.'],
+['justice','La justice, c\'est…',['la valeur selon laquelle chacun obtient ce qui lui est dû','le respect des lois religieuses','la recherche du bonheur personnel','l\'absence totale d\'inégalités naturelles'],'Selon une égalité arithmétique ou proportionnelle.'],
+['justice','Selon Rousseau, les inégalités sociales sont…',['principalement construites par les hommes','voulues par la nature','voulues par Dieu','toujours justes'],'Agriculture → propriété et division du travail → justice positive pour protéger les propriétaires.'],
+['justice','Pour Rousseau, la justice positive sert d\'abord à…',['protéger les propriétaires','protéger la nature','répartir les tâches selon les aptitudes','garantir la liberté religieuse'],'Elle naît avec la propriété.'],
+['justice','Pour Marx, une société n\'est pas juste si…',['certains profitent du travail des autres','chacun reste à sa place','la nature a une valeur propre','les positions sont ouvertes à tous'],'Le travailleur ne possède pas ce qu\'il produit : cela appartient au patron.'],
+['justice','Le voile d\'ignorance permet aux individus d\'être…',['désintéressés','plus riches','plus croyants','plus heureux'],'Ils fixent les règles sans connaître leur future position dans la société.'],
+['justice','Selon Rawls, une inégalité est acceptable si…',['les positions sont accessibles à tous et qu\'elle profite au maximum de personnes','elle est naturelle','elle est votée par la majorité','elle récompense les propriétaires'],'Ce sont les deux conditions de tes fiches.'],
+['justice','Pour Hans Jonas, la nature…',['possède une valeur propre, indépendamment de son utilité pour l\'homme','n\'a de valeur que si elle est utile à l\'homme','appartient aux propriétaires','doit être dominée par la technique'],'L\'homme a un devoir envers la nature.'],
+['justice','Quelle conception Jonas remet-il en question ?',['La conception anthropocentrique','La conception religieuse','Le voile d\'ignorance','L\'égalité proportionnelle'],'L\'homme ne doit plus se considérer comme le centre de tout.'],
+['justice','Pour Platon, la justice consiste à…',['ce que chaque partie remplisse sa fonction sans empiéter sur celle des autres','donner exactement la même chose à tous','abolir la propriété','ignorer sa position sociale'],'La République : chacun accomplit la tâche qui correspond à ses aptitudes.'],
+['justice','Chez Platon, la fonction de chacun dépend…',['de ses aptitudes','de sa richesse','de sa religion','du hasard'],'Chaque individu a des aptitudes différentes.']
 ];
 
 const $=s=>document.querySelector(s);
@@ -332,13 +369,13 @@ function genQuestions(){
   // DATES
   for(const r of refs){
     Q.push({c:'dates',q:'Quand '+r.a+' a-t-il écrit '+G(r.o)+' ?',good:r.d,opts:[r.d,...pickOthers(all.map(x=>x.d),r.d)],ex:r.a+', '+r.o+' : '+r.d+'.'});
-    const same=all.filter(x=>x.d===r.d&&x.a!==r.a);
-    if(!same.length&&all.filter(x=>x.d===r.d).length===1)
+    if(uniq(refs.filter(x=>x.d===r.d).map(x=>x.o)).length===1&&refs.find(x=>x.d===r.d)===r)
       Q.push({c:'dates',q:'Quelle œuvre date de '+r.d+' ?',good:r.o,opts:[r.o,...pickOthers(all.filter(x=>x.d!==r.d).map(x=>x.o),r.o)],ex:r.o+' ('+r.a+'), '+r.d+'.'});
   }
-  const sorted=[...all].filter(x=>x.id!=='aug2'&&x.id!=='marxB'&&x.id!=='marxT');
-  for(let k=0;k<3;k++){
+  const seenO=new Set(),sorted=refs.filter(x=>x.id!=='aug2'&&!seenO.has(x.a+x.o)&&seenO.add(x.a+x.o));
+  for(let k=0,t=0;k<3&&sorted.length>=4&&t<30;k++,t++){
     const four=shuffle(sorted).slice(0,4),yr=x=>({'vers 400 apr. J.-C.':400,'IVe siècle av. J.-C.':-350}[x.d]??+x.d);
+    if(four.some(x=>x.id==='platon')&&four.some(x=>x.id==='zhuang')){k--;continue}
     const first=[...four].sort((a,b)=>yr(a)-yr(b))[0];
     Q.push({c:'dates',q:'Lequel de ces textes est le plus ancien ?',good:first.a+', '+first.o,opts:shuffle(four.map(x=>x.a+', '+x.o)),ex:four.sort((a,b)=>yr(a)-yr(b)).map(x=>x.a+' ('+x.d+')').join(' → ')+'.'});
   }
@@ -391,7 +428,7 @@ function showQ(){
 // ---- associer
 let msel=null,mdone=0,merr=0,mset=[];
 function newMatch(){
-  mset=shuffle(REFS.filter(inTh)).slice(0,5);msel=null;mdone=0;merr=0;
+  {const seen=new Set();mset=shuffle(REFS.filter(inTh)).filter(r=>!seen.has(r.a)&&seen.add(r.a)).slice(0,5)}msel=null;mdone=0;merr=0;
   $('#mleft').innerHTML=shuffle(mset).map(r=>'<button class="it" data-id="'+r.id+'">'+esc(r.a)+'<small>'+esc(r.o)+' · '+esc(r.d)+'</small></button>').join('');
   $('#mright').innerHTML=shuffle(mset).map(r=>'<button class="it" data-id="'+r.id+'">'+esc(r.idee)+'</button>').join('');
   $('#mres').textContent='';
@@ -411,7 +448,7 @@ function renderFiches(){
   const hit=t=>!s||t.toLowerCase().includes(s);
   $('#defs').innerHTML=DEFS.filter(inTh).filter(d=>hit(d.t+d.d)).map(d=>'<div class="def"><b>'+esc(d.t)+'</b> : '+esc(d.d)+'</div>').join('');
   $('#fiches').innerHTML=REFS.filter(inTh).filter(r=>hit([r.a,r.o,r.idee,r.warn,...r.pts].join(' '))).map(r=>
-   '<article class="fiche"><span class="tag">'+(r.th==='religion'?'Religion':'Bonheur')+'</span><h3>'+esc(r.a)+'</h3><p class="ow"><i>'+esc(r.o)+'</i> · '+esc(r.d)+'</p><p><span class="mark">'+esc(r.idee)+'</span></p><ul>'+r.pts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><p class="warn">'+esc(r.warn)+'</p></article>').join('')||'<p>Aucun résultat.</p>';
+   '<article class="fiche"><span class="tag">'+({religion:'Religion',bonheur:'Bonheur',justice:'Justice'}[r.th])+'</span><h3>'+esc(r.a)+'</h3><p class="ow"><i>'+esc(r.o)+'</i> · '+esc(r.d)+'</p><p><span class="mark">'+esc(r.idee)+'</span></p><ul>'+r.pts.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul><p class="warn">'+esc(r.warn)+'</p></article>').join('')||'<p>Aucun résultat.</p>';
 }
 $('#fsearch').oninput=renderFiches;
 

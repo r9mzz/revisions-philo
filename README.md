@@ -1,4 +1,4 @@
-# Révisions philo : religion et bonheur
+# Révisions philo : religion, bonheur, justice
 
 Outil de révision en une seule page HTML, tiré de fiches de cours de philosophie.
 
@@ -7,7 +7,9 @@ Outil de révision en une seule page HTML, tiré de fiches de cours de philosoph
 - **Associer** : relier chaque auteur à son idée principale.
 - **Fiches** : le cours remis au propre, avec recherche.
 
-Auteurs couverts : Durkheim, Marx, saint Augustin, Spinoza, Rawls, Mill, Tchouang-tseu (Zhuangzi), Rousseau.
+Thèmes : religion, bonheur, justice.
+
+Auteurs couverts : Durkheim, Marx, saint Augustin, Spinoza, Rawls, Mill, Tchouang-tseu (Zhuangzi), Rousseau, Platon, Hans Jonas.
 
 ## Utilisation
 
