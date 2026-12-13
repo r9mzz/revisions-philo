@@ -299,6 +299,10 @@ const REFS=[
  idee:"L'agriculture mène à la propriété, puis à la justice et aux inégalités.",
  pts:["Histoire selon Rousseau : invention de la métallurgie et de l'agriculture (« le fer et le blé ») → culture et partage des terres → propriété → premières règles de justice.","Le travail fonde le droit de propriété ; ce droit est différent du droit naturel.","Les talents sont inégaux : le plus fort ou le plus adroit gagne davantage, et les inégalités naturelles se creusent. Il en résulte une société de dépendance et de malheur.","Les inégalités empêchent le bonheur. L'homme est naturellement bon ; c'est la société qui le pervertit et le rend malheureux."],
  warn:"Thèse de Rousseau : le progrès (travail, justice, propriété, société) ne rend pas l'homme plus heureux, il le pervertit."},
+{id:'rouss5',th:'bonheur',a:'Rousseau',o:'Les Rêveries du promeneur solitaire (Ve Promenade)',d:'1782',
+ idee:"Le vrai bonheur n'est pas une suite de plaisirs passagers, mais un état durable et simple où l'on jouit du seul sentiment de sa propre existence.",
+ pts:["Contexte : en 1765, persécuté, Rousseau se réfugie deux mois sur l'île de Saint-Pierre, au milieu du lac de Bienne (Suisse). Il y vit ce qu'il appelle le temps le plus heureux de sa vie. Le livre est écrit à la fin de sa vie (1776-1778) et publié après sa mort, en 1782.","Il passe ses journées dans le « précieux far niente » (ne rien faire) : se promener, herboriser, se laisser porter en barque, rêver au bord de l'eau en écoutant le flux et le reflux des vagues.","Les plaisirs de la vie sont des instants vifs mais brefs : « tout est dans un flux continuel sur la terre », rien ne dure. Le bonheur, lui, doit être un état durable.","Dans la rêverie, l'âme ne pense ni au passé ni à l'avenir : « le présent dure toujours ». On n'éprouve ni désir ni crainte, seulement le sentiment de son existence.","« De quoi jouit-on dans une pareille situation ? De rien d'extérieur à soi, de rien sinon de soi-même et de sa propre existence ; tant que cet état dure on se suffit à soi-même comme Dieu. »","C'est un bonheur « suffisant, parfait et plein », opposé au bonheur « imparfait, pauvre et relatif » des plaisirs ordinaires."],
+ warn:"Bonheur = autosuffisance : il ne dépend de rien d'extérieur (ni richesse, ni société). Limite : Rousseau le vit seul, retiré du monde, après avoir été rejeté par la société ; ce bonheur est rare et suppose la solitude."},
 {id:'rousJ',th:'justice',a:'Rousseau',o:"Discours sur l'origine et les fondements de l'inégalité parmi les hommes",d:'1755',
  idee:"Les inégalités sociales sont principalement construites par les hommes.",
  pts:["Avec la société apparaît l'agriculture, qui entraîne la propriété et la division du travail.","Cela fait apparaître la justice positive, pour protéger les propriétaires.","Inégalité naturelle : un homme fort, ingénieux, adroit, qui travaille autant qu'un autre, gagne pourtant davantage."],
@@ -351,7 +355,11 @@ const EXTRA=[
 ['justice','À quelles conditions une inégalité est-elle acceptable selon Rawls ?','Si les postes et positions sont accessibles à tous, et si elle profite aux plus défavorisés (principe de différence). Pas « au plus grand nombre » : ça, c\'est l\'utilitarisme.'],
 ['justice','Pourquoi la justice positive apparaît-elle selon Rousseau ?','Pour protéger les propriétaires : l\'agriculture a entraîné la propriété et la division du travail.'],
 ['justice','Que signifie « anthropocentrique » (Jonas) ?','Qui place l\'homme au centre de tout : Jonas le remet en question, car la nature a une valeur propre.'],
-['justice','Comment Platon définit-il une société juste ?','Une société où chacun accomplit la tâche qui lui correspond, selon ses aptitudes, sans empiéter sur celle des autres.']
+['justice','Comment Platon définit-il une société juste ?','Une société où chacun accomplit la tâche qui lui correspond, selon ses aptitudes, sans empiéter sur celle des autres.'],
+['bonheur','Où se passe la Ve Promenade de Rousseau ?','Sur l\'île de Saint-Pierre, au milieu du lac de Bienne (Suisse), où il se réfugie en 1765.'],
+['bonheur','Que signifie « far niente » chez Rousseau ?','« Ne rien faire » (en italien) : flâner, herboriser, rêver au bord de l\'eau, sans projet ni obligation.'],
+['bonheur','Plaisir et bonheur : quelle différence selon la Ve Promenade ?','Le plaisir est un instant vif mais bref, qui laisse des regrets ou des désirs. Le bonheur est un état durable, simple et calme.'],
+['bonheur','Rousseau (1755) et Rousseau (Ve Promenade) : quel lien ?','Dans le Discours, la société rend l\'homme malheureux. Dans la Ve Promenade, retiré de la société, seul face à la nature, il retrouve le bonheur.']
 ];
 const CARDS=[
  ...DEFS.map((x,i)=>({id:'def'+i,th:x.th,k:'Définition',q:'Définis : '+x.t,a:x.d})),
@@ -386,6 +394,10 @@ const QUIZ=[
 ['bonheur','Selon Rousseau, qu\'est-ce qui mène à la propriété ?',['L\'agriculture (partage des terres)','La religion','La métallurgie seule','Le contrat de confiance'],'Métallurgie et agriculture → partage des terres → propriété → justice.'],
 ['bonheur','Thèse de Rousseau sur le progrès :',['il ne rend pas l\'homme plus heureux, il le pervertit','il rend l\'homme plus heureux','il est indifférent au bonheur','il supprime les inégalités'],'L\'homme est naturellement bon ; la société le pervertit et le rend malheureux.'],
 ['bonheur','Pour Rousseau, les inégalités viennent notamment…',['des talents inégaux, qui font que l\'un gagne beaucoup et l\'autre non','de la volonté de Dieu','du mensonge','du voile d\'ignorance'],'Elles dessinent une société de malheur et de dépendance.'],
+['bonheur','Selon Rousseau (Ve Promenade), de quoi jouit-on dans la rêverie ?',['De rien d\'extérieur à soi, seulement de sa propre existence','Des richesses accumulées','De l\'estime des autres','Des plaisirs intenses et variés'],'« Tant que cet état dure on se suffit à soi-même comme Dieu. »'],
+['bonheur','Pour Rousseau, le vrai bonheur est…',['un état durable, où le présent semble durer toujours','une succession de plaisirs intenses','la satisfaction de tous ses désirs','la réussite sociale'],'Les plaisirs sont brefs : « tout est dans un flux continuel sur la terre ».'],
+['bonheur','Dans la rêverie, l\'âme…',['ne pense ni au passé ni à l\'avenir','prépare ses projets','regrette le passé','craint l\'avenir'],'Elle n\'a « besoin de rappeler le passé ni d\'enjamber sur l\'avenir ».'],
+['bonheur','Quelle est une limite du bonheur décrit dans la Ve Promenade ?',['Il suppose la solitude et un retrait de la société','Il dépend de la richesse','Il exige un travail aliéné','Il repose sur le mensonge'],'Rousseau le vit seul, sur une île, après avoir été rejeté par la société.'],
 ['bonheur','Quel auteur oppose-t-on au travail aliéné de Marx ?',['Zhuangzi','Mill','Spinoza','Durkheim'],'Le boucher de Zhuangzi : un travail accompli avec art, sans forcer.'],
 ['justice','La justice, c\'est…',['la valeur selon laquelle chacun obtient ce qui lui est dû','le respect des lois religieuses','la recherche du bonheur personnel','l\'absence totale d\'inégalités naturelles'],'Selon une égalité arithmétique ou proportionnelle.'],
 ['justice','Selon Rousseau, les inégalités sociales sont…',['principalement construites par les hommes','voulues par la nature','voulues par Dieu','toujours justes'],'Agriculture → propriété et division du travail → justice positive pour protéger les propriétaires.'],
@@ -599,6 +611,10 @@ rouss:{img:"Plus on progresse, plus on se compare, moins on est heureux.",
  txt:"Pour Rousseau, l'homme était naturellement bon et heureux. Avec l'agriculture et le fer, on cultive des terres, on les partage, et la propriété apparaît. Ceux qui sont plus forts ou plus habiles s'enrichissent, les autres dépendent d'eux. Le progrès crée des riches et des pauvres, de la jalousie et du malheur.",
  ex:["« Le premier qui, ayant enclos un terrain, s'avisa de dire : Ceci est à moi, et trouva des gens assez simples pour le croire, fut le vrai fondateur de la société civile » (Rousseau).","Les réseaux sociaux : on se compare sans cesse aux autres, et on se sent moins bien qu'avant.","Avoir plus de confort qu'au Moyen Âge ne garantit pas d'être plus heureux."],
  copie:"Pour montrer que le progrès ne rend pas forcément plus heureux, et que la société peut pervertir l'homme."},
+rouss5:{img:"Le bonheur, c'est quand on ne regarde plus l'heure.",
+ txt:"Rejeté par la société, Rousseau se réfugie deux mois sur une petite île d'un lac suisse. Il ne fait rien d'utile : il se promène, observe les plantes, se laisse porter en barque, écoute les vagues. Il découvre que les plaisirs sont des moments forts mais trop courts, alors que le vrai bonheur est un état calme et durable : on ne pense ni au passé ni à l'avenir, on sent simplement qu'on existe, et on n'a besoin de rien d'autre.",
+ ex:["Être allongé au bord de la mer en écoutant les vagues, sans penser à rien, au point d'oublier l'heure.","La différence entre l'excitation d'un cadeau (un plaisir qui retombe vite) et un après-midi de vacances paisible (un état qui dure).","Couper son téléphone pendant une journée et se sentir plus léger : ne plus dépendre des autres pour être bien."],
+ copie:"Pour distinguer le plaisir (bref) du bonheur (durable), et pour soutenir que le bonheur est intérieur et ne dépend pas de biens extérieurs. Limite : c'est un bonheur solitaire."},
 rousJ:{img:"Les inégalités ne tombent pas du ciel : c'est la société qui les fabrique.",
  txt:"Dans la nature, il y a de petites différences entre les hommes (force, adresse). Mais c'est la société, avec la propriété et la division du travail, qui transforme ces petites différences en grandes inégalités. Et les premières lois servent à protéger ceux qui possèdent déjà.",
  ex:["Deux enfants aussi doués : l'un hérite d'une maison et d'un réseau, l'autre de rien. L'écart vient de la société, pas de la nature.","Un petit avantage au départ (être plus fort) devient, avec l'héritage, un énorme écart après plusieurs générations."],
@@ -693,7 +709,8 @@ const PLANS=[
    ["Rousseau","Agriculture, métallurgie et propriété engendrent inégalités, dépendance et malheur : la société pervertit l'homme.","« Ceci est à moi »."],
    ["Marx","Le progrès industriel produit le travail aliéné.","L'usine du XIXe siècle."]]},
   {t:"III. Le bonheur dépend d'un rapport juste à soi et au monde",a:[
-   ["Zhuangzi","Le bonheur vient de la maîtrise et de l'accord avec la nature, pas de l'accumulation.","Le couteau qui ne s'use pas."]]}],
+   ["Zhuangzi","Le bonheur vient de la maîtrise et de l'accord avec la nature, pas de l'accumulation.","Le couteau qui ne s'use pas."],
+   ["Rousseau (Ve Promenade)","Le vrai bonheur est un état simple et durable, qui ne dépend de rien d'extérieur, à l'opposé des plaisirs que le progrès multiplie.","Le « far niente » sur l'île de Saint-Pierre."]]}],
  cc:"Le progrès matériel ne suffit pas à rendre heureux : il peut même créer de nouveaux malheurs s'il s'accompagne d'inégalités."},
 {th:['bonheur','justice'],s:"Peut-on être heureux dans une société injuste ?",
  acc:"Certains disent qu'on peut être heureux avec peu, quel que soit le monde autour de soi. D'autres pensent qu'on ne peut pas l'être quand on est exploité.",
@@ -701,7 +718,8 @@ const PLANS=[
  pb:"Le bonheur est-il une affaire personnelle, ou dépend-il de la justice de la société dans laquelle on vit ?",
  parts:[
   {t:"I. Le bonheur semble être un état intérieur",a:[
-   ["Zhuangzi","Le sage trouve la sérénité dans la maîtrise de soi et l'accord avec la nature.","Le boucher serein."]]},
+   ["Zhuangzi","Le sage trouve la sérénité dans la maîtrise de soi et l'accord avec la nature.","Le boucher serein."],
+   ["Rousseau (Ve Promenade)","Persécuté et chassé, Rousseau est pourtant heureux sur son île : on peut jouir de sa seule existence et « se suffire à soi-même ».","L'île de Saint-Pierre, la rêverie au bord du lac."]]},
   {t:"II. Mais l'injustice produit le malheur",a:[
    ["Rousseau","Les inégalités créent dépendance et malheur.","Riches et pauvres après la propriété."],
    ["Marx","L'ouvrier exploité est aliéné ; la religion n'offre qu'un bonheur illusoire.","L'opium du peuple."]]},
